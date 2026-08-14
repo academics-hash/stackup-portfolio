@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#f3f2f2">
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+<rect width="1200" height="800" fill="#f3f2f2"/>
+<rect x="450" y="250" width="300" height="300" fill="#ec3013"/>
+<text x="600" y="470" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="200" font-weight="800" fill="#f3f2f2">S</text>
+<rect x="200" y="640" width="800" height="8" fill="#201e1d"/>
+</svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/styles.css">
+<script src="_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/_ds_bundle.js"></script>
+<title>stackup — product design &amp; development</title>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); --measure: 58ch; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+@media (max-width: 480px) { .nav a { display: none; } }
+.rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
+a.btn { white-space: nowrap; width: max-content; }
+.kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.hero { padding: calc(4 * var(--leading)) 0 calc(3 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(42px, 6.2vw, 84px); line-height: clamp(44.5px, 6.57vw, 89px);
+  letter-spacing: -0.02em; margin: 0; margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.display .line { display: block; }
+.hero .sub { font-size: 17px; line-height: var(--leading); max-width: var(--measure);
+  margin: calc(1.5 * var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.hero .row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--leading); }
+.stats { padding: calc(2.5 * var(--leading)) 0; }
+.stats .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: calc(1.5 * var(--leading)) var(--leading); }
+.stat-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(34px, 3.4vw, 48px); line-height: calc(2 * var(--leading)); color: var(--color-accent);
+  margin: 0; margin-left: -0.045em; text-box: trim-both cap alphabetic; }
+.stat-label { font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: var(--half) 0 0; }
+.section { padding: calc(3 * var(--leading)) 0; }
+.section-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(28px, 3vw, 40px); line-height: calc(1.5 * var(--leading)); letter-spacing: -0.015em;
+  margin: 0; margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.case { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--leading) clamp(24px, 5vw, 96px);
+  align-items: center; padding: calc(2 * var(--leading)) 0; }
+.case + .case { border-top: 2px solid var(--color-divider); }
+.case-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 var(--leading); }
+.case-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 32px; line-height: calc(1.5 * var(--leading)); letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.case-title a { color: inherit; text-decoration: none; }
+.case-title a:hover { color: var(--color-accent); }
+.case-copy { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  margin: calc(var(--leading) - 1cap) 0 0; max-width: 52ch; text-box: trim-both cap alphabetic; }
+.case-stats { display: flex; gap: clamp(24px, 3vw, 56px); flex-wrap: wrap; margin-top: calc(1.5 * var(--leading)); }
+.cs-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px;
+  line-height: var(--leading); margin: 0; text-box: trim-both cap alphabetic; }
+.cs-label { font-size: 12px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 8px 0 0; }
+.case-link { display: inline-block; margin-top: calc(1.5 * var(--leading)); font-size: 14px; letter-spacing: 0.06em;
+  text-transform: uppercase; font-family: var(--font-heading); font-weight: 700; }
+.case-figure { margin: 0; display: block; text-decoration: none; }
+.thumb-stage { aspect-ratio: 3 / 2; background: var(--color-surface); border: 2px solid var(--color-divider);
+  display: grid; place-items: center; padding: clamp(16px, 2.5vw, 32px); overflow: hidden; }
+.case-figure:hover .thumb-stage { border-color: var(--color-accent); }
+/* — mock screens (flat, zero-radius, token-driven) — */
+.mock, .mock * { box-sizing: border-box; }
+.mock { border: 2px solid var(--color-text); background: #fff; display: flex; flex-direction: column;
+  width: 100%; overflow: hidden; font-family: var(--font-body); color: var(--color-text); }
+.thumb-stage .mock { max-height: 100%; }
+.mock-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 2px solid var(--color-divider); flex: none; }
+.mock-logo { width: 10px; height: 10px; background: var(--color-accent); flex: none; }
+.mock-name { font-family: var(--font-heading); font-weight: 800; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+.mock-tabs { display: flex; gap: 12px; margin-left: auto; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent); }
+.mock-tabs .on { color: var(--color-accent-700); font-weight: 700; }
+.mock-body { display: flex; flex: 1; min-height: 0; }
+.mock-side { width: 108px; border-right: 2px solid var(--color-divider); padding: 10px; display: flex; flex-direction: column; gap: 9px;
+  font-size: 8px; letter-spacing: 0.07em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 60%, transparent); flex: none; }
+.mock-side .on { color: var(--color-accent-700); font-weight: 700; }
+.mock-main { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.m-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.m-card { border: 1px solid var(--color-divider); padding: 8px; background: #fff; }
+.m-num { font-family: var(--font-heading); font-weight: 800; font-size: 15px; line-height: 1.1; }
+.m-num.red { color: var(--color-accent); }
+.m-lab { font-size: 7px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent); margin-top: 3px; }
+.m-th, .m-tr { display: grid; gap: 8px; align-items: center; font-size: 9px; }
+.m-th { font-size: 7px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent); padding-bottom: 5px; }
+.m-tr { padding: 6px 0; border-top: 1px solid var(--color-divider); }
+.m-badge { font-size: 7px; padding: 2px 5px; background: var(--color-accent-100); color: var(--color-accent-700);
+  width: max-content; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.m-badge.gray { background: var(--color-neutral-200); color: var(--color-text); }
+.m-btn { background: var(--color-accent); color: var(--color-bg); font-size: 8px; padding: 5px 9px;
+  text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; width: max-content; }
+.m-h { font-family: var(--font-heading); font-weight: 800; font-size: 12px; }
+.m-sub { font-size: 8px; color: color-mix(in srgb, var(--color-text) 60%, transparent); }
+/* phone frame */
+.phone { width: 168px; aspect-ratio: 9 / 18; border: 2px solid var(--color-text); background: #fff;
+  display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-body); color: var(--color-text); flex: none; }
+.phone, .phone * { box-sizing: border-box; }
+.p-status { display: flex; justify-content: space-between; font-size: 6px; padding: 5px 9px;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent); flex: none; }
+.p-head { padding: 4px 9px 8px; border-bottom: 2px solid var(--color-divider); font-family: var(--font-heading);
+  font-weight: 800; font-size: 10px; flex: none; }
+.p-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.p-map { position: relative; flex: 1; min-height: 0; overflow: hidden;
+  background:
+    repeating-linear-gradient(to right, transparent 0 23px, var(--color-neutral-200) 23px 24px),
+    repeating-linear-gradient(to bottom, transparent 0 23px, var(--color-neutral-200) 23px 24px),
+    var(--color-neutral-100); }
+.p-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p-banner { padding: 7px 9px; background: var(--color-accent-100); color: var(--color-accent-700);
+  font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; flex: none; }
+.p-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 9px;
+  border-top: 1px solid var(--color-divider); font-size: 8px; flex: none; }
+.p-row .m-badge { flex: none; }
+/* — real-product thumbnails — */
+.tz, .tz *, .tp, .tp * { box-sizing: border-box; }
+.tz { border-radius: 10px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18); overflow: hidden; width: 100%;
+  display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; }
+.tz-top { display: flex; gap: 5px; padding: 7px 10px; background: #fff; border-bottom: 1px solid #e8e8ee; align-items: center; flex: none; }
+.tz-top i { width: 7px; height: 7px; border-radius: 50%; }
+.tz-url { flex: 1; background: #f0f1f5; border-radius: 99px; padding: 3px 9px; font-size: 7px; color: #8a8f9c; }
+.tp { width: 122px; background: #101418; border-radius: 22px; padding: 5px; box-shadow: 0 12px 28px rgba(16, 20, 24, 0.32); }
+.tp-scr { border-radius: 17px; display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 9 / 17.5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; }
+/* — services / process rows — */
+.feature { display: grid; grid-template-columns: minmax(64px, 160px) minmax(0, 420px) minmax(0, 1fr);
+  gap: var(--leading) clamp(24px, 4vw, 72px); align-items: baseline; padding: calc(1.5 * var(--leading)) 0; }
+.feature + .feature { border-top: 2px solid var(--color-divider); }
+.f-num { position: relative; font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 15px; line-height: var(--leading); color: var(--color-text); font-feature-settings: "tnum" 1;
+  margin: 0; text-box: trim-both cap alphabetic; }
+.f-num::before { content: ""; position: absolute; left: -24px; top: calc(0.5cap - 5px);
+  width: 10px; height: 10px; background: var(--color-accent); }
+@media (max-width: 1280px) { .f-num::before { display: none; } }
+.f-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 24px; line-height: var(--leading); letter-spacing: -0.01em; margin: 0; text-box: trim-both cap alphabetic; }
+.f-copy { font-size: 15.5px; line-height: var(--leading); margin: 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); max-width: 52ch; text-box: trim-both cap alphabetic; }
+.stack-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: calc(1.5 * var(--leading)); }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 72px);
+  margin-top: calc(1.5 * var(--leading)); }
+.plan-cols > div { border-top: 2px solid var(--color-divider); }
+.plan-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px;
+  line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.plan-cols ul { margin: var(--half) 0 0; padding: 0; list-style: none; }
+.plan-cols li { position: relative; font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); padding-left: 24px; }
+.plan-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+/* — services card grid (cells on the visible grid) — */
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--color-divider);
+  border: 2px solid var(--color-divider); margin-top: calc(1.5 * var(--leading)); }
+.svc-card { background: var(--color-bg); padding: clamp(20px, 2.5vw, 32px); display: flex; flex-direction: column; gap: var(--half); }
+.svc-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 14px;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0; }
+.svc-card h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 21px;
+  line-height: var(--leading); letter-spacing: -0.01em; margin: 0; text-box: trim-both cap alphabetic; }
+.svc-card p { font-size: 14.5px; line-height: calc(var(--leading) - 4px); margin: 0;
+  color: color-mix(in srgb, var(--color-text) 75%, transparent); text-box: trim-both cap alphabetic; }
+.svc-card.fill { background: var(--color-surface); justify-content: flex-end; }
+.svc-card.fill .tagcol { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.svc-card.fill .tag { white-space: nowrap; }
+@media (max-width: 880px) { .svc-grid { grid-template-columns: 1fr; } }
+/* — process stepper — */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--leading) 28px; margin-top: calc(2 * var(--leading)); }
+.step { position: relative; border-top: 2px solid var(--color-divider); padding-top: 22px; }
+.step::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; background: var(--color-accent); }
+.step-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 30px;
+  letter-spacing: -0.02em; margin: 0; font-feature-settings: "tnum" 1; }
+.step h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 17px;
+  line-height: 22px; letter-spacing: -0.01em; margin: 10px 0 0; }
+.step p { font-size: 13.5px; line-height: 21px; margin: 8px 0 0;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent); }
+@media (max-width: 1080px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+/* — after-launch band — */
+.band { background: var(--color-surface); border-top: 2px solid var(--color-divider); border-bottom: 2px solid var(--color-divider); }
+.band .wrap { padding-top: calc(3 * var(--leading)); padding-bottom: calc(3 * var(--leading)); }
+.band-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(30px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; max-width: 24ch; }
+.band-head em { font-style: normal; color: var(--color-accent); }
+.band-sub { font-size: 16px; line-height: var(--leading); max-width: 58ch;
+  color: color-mix(in srgb, var(--color-text) 75%, transparent);
+  margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.band-cols { display: grid; grid-template-columns: 1fr 1fr; margin-top: calc(2 * var(--leading));
+  border-top: 2px solid var(--color-divider); }
+.band-cols > div { padding: calc(1.5 * var(--leading)) 0 0; }
+.band-cols > div + div { border-left: 2px solid var(--color-divider); padding-left: clamp(24px, 4vw, 72px); }
+.band-cols > div:first-child { padding-right: clamp(24px, 4vw, 72px); }
+.band-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px;
+  line-height: var(--leading); letter-spacing: -0.01em; margin: 0; text-box: trim-both cap alphabetic; }
+.band-cols ul { margin: var(--leading) 0 0; padding: 0; list-style: none; }
+.band-cols li { position: relative; font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); padding-left: 24px; }
+.band-cols li + li { margin-top: 8px; }
+.band-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+@media (max-width: 880px) { .band-cols { grid-template-columns: 1fr; }
+  .band-cols > div + div { border-left: 0; padding-left: 0; border-top: 2px solid var(--color-divider); margin-top: var(--leading); } }
+.close { background: var(--color-accent); color: var(--color-bg); }
+.close .wrap { padding-top: calc(3 * var(--leading)); padding-bottom: calc(3 * var(--leading)); }
+.close h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(34px, 4.2vw, 56px); line-height: clamp(36px, 4.45vw, 59.4px); letter-spacing: -0.015em;
+  margin: 0; margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.close h3 .line { display: block; }
+.close .row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: calc(1.5 * var(--leading)); align-items: center; }
+.close .btn-ghost { background: var(--color-bg); color: var(--color-accent-700); border-color: var(--color-bg); }
+.close .mail { font-size: 15.5px; color: var(--color-bg); }
+/* — creative layer — */
+.hero { min-height: 0; padding-top: calc(1.5 * var(--leading)); }
+.steps.svc3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1080px) { .steps.svc3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .steps.svc3 { grid-template-columns: 1fr; } }
+.hero .display { font-size: clamp(38px, 6.6vw, 96px); line-height: 1.04; }
+.hero-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  border-bottom: 2px solid var(--color-divider); padding-bottom: 14px; margin-bottom: calc(2.5 * var(--leading));
+  font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); font-feature-settings: "tnum" 1; }
+/* — departures board (work index) — */
+.board { position: relative; margin-top: calc(1.5 * var(--leading)); }
+.board-rows { max-width: 53%; }
+.brow { position: relative; display: block; text-decoration: none; color: inherit;
+  border-top: 2px solid var(--color-divider);
+  padding: 26px 0; transition: padding-left 0.25s ease; }
+.brow:last-child { border-bottom: 2px solid var(--color-divider); }
+.brow:hover { padding-left: 22px; }
+.bnum { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; color: var(--color-accent-700); font-feature-settings: "tnum" 1; }
+.bname { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 3.2vw, 42px); line-height: 1.05; letter-spacing: -0.015em; margin-top: 8px;
+  transition: color 0.2s ease; }
+.brow:hover .bname { color: var(--color-accent); }
+.bsub { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 16.5px;
+  line-height: 23px; color: var(--color-accent-700); margin-top: 9px; letter-spacing: -0.01em; }
+.bmeta { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-top: 11px; font-size: 12.5px;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 65%, transparent); }
+.bprev { position: absolute; top: 50%; left: calc(100% + 5%); width: 82%; opacity: 0;
+  transform: translateY(calc(-50% + 14px)); transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none; display: flex; justify-content: center; align-items: center; }
+.brow:hover .bprev, .board-rows:not(:hover) .brow:first-child .bprev { opacity: 1; transform: translateY(-50%); }
+.bprev .thumb-stage { background: transparent; border: 0; padding: 0; aspect-ratio: auto; width: 100%;
+  display: grid; place-items: center; transition: none; }
+.bprev .tz { max-width: 520px; }
+.bprev .tp { width: 122px; zoom: 1.7; }
+@media (max-width: 880px) { .board-rows { max-width: 100%; } .bprev { display: none; } }
+.poster-no { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(80px, 11vw, 170px); line-height: 0.95; letter-spacing: -0.02em; margin: 0;
+  margin-left: -0.058em; }
+.poster-p { font-size: 17px; line-height: var(--leading); max-width: 50ch;
+  margin: calc(1.5 * var(--leading)) 0 0; color: color-mix(in srgb, var(--color-bg) 88%, transparent); }
+.ticker { margin-inline: calc(50% - 50vw); overflow: hidden; border-block: 2px solid var(--color-divider); padding: 15px 0; }
+.ticker-in { display: flex; width: max-content; animation: tick 26s linear infinite; }
+.ticker-half { display: flex; align-items: center; gap: 44px; padding-right: 44px;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 19px;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text); white-space: nowrap; }
+.ticker-half i { width: 10px; height: 10px; background: var(--color-accent); flex: none; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-in { animation: none; } }
+.poster { margin-inline: calc(50% - 50vw); background: var(--color-accent); color: var(--color-bg);
+  padding: calc(3.5 * var(--leading)) calc(50vw - 50%); }
+.poster-k { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 var(--leading);
+  color: color-mix(in srgb, var(--color-bg) 80%, transparent); }
+.poster h2 { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(32px, 4.6vw, 62px); line-height: 1.08; letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; max-width: 24ch; text-box: trim-both cap alphabetic; }
+.poster h2 .line { display: block; }
+.case-idx { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(56px, 6vw, 96px); line-height: 1; color: var(--color-neutral-300);
+  letter-spacing: -0.02em; margin: 0 0 20px; font-feature-settings: "tnum" 1; }
+.case-sub { font-family: var(--font-heading); font-weight: 700; font-size: 18px; line-height: 24px;
+  color: var(--color-accent-700); letter-spacing: -0.01em; margin: 12px 0 0; }
+.thumb-stage { transition: transform 0.3s ease, border-color 0.3s ease; }
+.case-figure:hover .thumb-stage { transform: translateY(-6px); }
+footer { padding: calc(2 * var(--leading)) 0; font-size: 13px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+@media (max-width: 880px) {
+  .feature { grid-template-columns: 1fr; gap: var(--half); }
+  .f-copy { max-width: var(--measure); }
+  .case { grid-template-columns: 1fr; }
+  .case-figure { order: -1; }
+  .plan-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: calc(2.5 * var(--leading)); }
+  .stats .grid { grid-template-columns: repeat(2, 1fr); justify-content: start; }
+}
+</style>
+</helmet>
+
+<nav class="nav">
+  <span class="nav-brand">stackup</span>
+  <a href="#work">Work</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#growth">Growth</a>
+  <a class="btn btn-primary" href="#contact" style="text-decoration: none;">Book a call</a>
+</nav>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-meta"><span>stackup — product studio</span><span>Portfolio · Ed. 2026</span><span>Web · iOS · Android</span></div>
+    <h1 class="display"><span class="line">Most ideas</span> <span class="line">shouldn't be built.</span> <span class="line" style="color: var(--color-accent);">Yours might be different.</span></h1>
+    <p class="sub">That's not pessimism — it's why our launches work. We stress-test your idea in week one, cut what wastes your money, and ship the version people actually use.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="#contact" style="text-decoration: none;">Put your idea to the test</a>
+      <a class="btn btn-ghost" href="#work" style="text-decoration: none;">See the ones we built</a>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-in">
+      <div class="ticker-half"><span>Discover</span><i></i><span>Design</span><i></i><span>Build</span><i></i><span>Launch</span><i></i><span>Grow</span><i></i></div>
+      <div class="ticker-half"><span>Discover</span><i></i><span>Design</span><i></i><span>Build</span><i></i><span>Launch</span><i></i><span>Grow</span><i></i></div>
+    </div>
+  </div>
+
+  <section class="section" id="work">
+    <span class="kicker">Chapter 01 · Proof</span>
+    <h2 class="section-head">Proof, not promises.</h2>
+
+    <div class="board">
+    <div class="board-rows">
+    <a class="brow" href="case/school-to-home.dc.html">
+      <span class="bnum">01</span>
+      <span class="bname">School to Home</span>
+      <span class="bsub">Every parent's 7 am question, answered live.</span>
+      <span class="bmeta"><span>School transport</span><span>Web + 2 mobile apps</span><span>RFID · Live tracking</span></span>
+      <span class="bprev">
+        <span class="thumb-stage">
+          <span class="tp">
+            <span class="tp-scr" style="background: #f3faf6; color: #102a1f;">
+              <span style="display: flex; justify-content: space-between; font-size: 6px; font-weight: 600; padding: 5px 10px 1px;"><span>7:14</span><span>▂▄▆ 82%</span></span>
+              <span style="display: flex; gap: 5px; align-items: center; padding: 4px 9px 6px;"><span style="width: 17px; height: 17px; border-radius: 5px; background: #0e9f6e; color: #fff; font-size: 6.5px; font-weight: 800; display: grid; place-items: center;">S2H</span><span style="font-size: 8px; font-weight: 700;">School to Home</span></span>
+              <span style="position: relative; flex: 1; background: #e9f2ec; overflow: hidden;">
+                <svg style="position: absolute; inset: 0; width: 100%; height: 100%;" viewBox="0 0 140 150" aria-hidden="true">
+                  <path d="M0,40 H140 M0,90 H140 M35,0 V150 M95,0 V150" stroke="#ffffff" stroke-width="5" fill="none"></path>
+                  <path d="M16,138 V95 H60 V55 H108 V18" stroke="#0e9f6e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"></path>
+                  <circle cx="60" cy="55" r="8" fill="#f59e0b" opacity="0.25"></circle>
+                  <circle cx="60" cy="55" r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="2"></circle>
+                </svg>
+              </span>
+              <span style="background: #fff; border-radius: 12px 12px 0 0; padding: 8px 9px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 -4px 12px rgba(16,42,31,0.08);">
+                <span style="background: #d9f2e7; color: #067a52; border-radius: 8px; padding: 6px 7px; font-size: 6.5px; font-weight: 700;">✓ Anna is on board · Bus 4</span>
+                <span style="display: flex; justify-content: space-between; font-size: 6px; color: #37503f;"><span>Arrives at school</span><b>~7:35 am</b></span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
+
+    <a class="brow" href="case/swapzy.dc.html">
+      <span class="bnum">02</span>
+      <span class="bname">Swapzy</span>
+      <span class="bsub">Strangers, trading like friends.</span>
+      <span class="bmeta"><span>Marketplace</span><span>Mobile app</span><span>Aadhaar-verified</span></span>
+      <span class="bprev">
+        <span class="thumb-stage">
+          <span class="tp">
+            <span class="tp-scr" style="background: #ffffff; color: #1c1433;">
+              <span style="display: flex; justify-content: space-between; font-size: 6px; font-weight: 600; padding: 5px 10px 1px;"><span>9:41</span><span>▂▄▆ 91%</span></span>
+              <span style="display: flex; align-items: center; gap: 6px; padding: 4px 9px 6px;"><span style="font-size: 9px; color: #8b80a5;">‹</span><span style="font-size: 8.5px; font-weight: 800;">Listing</span><span style="margin-left: auto; font-size: 8px; color: #8b80a5;">♡</span></span>
+              <span style="flex: 1.2; background: linear-gradient(160deg, #efedf6, #e3ddf2); display: grid; place-items: center; font-size: 34px; min-height: 0;">📱</span>
+              <span style="background: #fff; border-radius: 14px 14px 0 0; margin-top: -10px; padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -5px 14px rgba(28, 20, 51, 0.10);">
+                <span style="font-size: 8.5px; font-weight: 700;">iPhone 12 · 128 GB, black</span>
+                <span style="font-size: 12px; font-weight: 800; color: #7c3aed;">₹21,500</span>
+                <span style="display: flex; align-items: center; gap: 5px; background: #f8f7fc; border: 1px solid #e9e4f5; border-radius: 8px; padding: 5px 6px;">
+                  <span style="width: 14px; height: 14px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 5.5px; font-weight: 700; display: grid; place-items: center;">RM</span>
+                  <span style="font-size: 6.5px; font-weight: 600;">Rahul M.</span>
+                  <span style="margin-left: auto; font-size: 6px; font-weight: 800; color: #067a52;">✓ Aadhaar verified</span>
+                </span>
+                <span style="background: linear-gradient(135deg, #7c3aed, #9333ea); color: #fff; border-radius: 9px; padding: 7px; text-align: center; font-size: 7.5px; font-weight: 700;">Chat with seller</span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
+
+    <a class="brow" href="case/lms.dc.html">
+      <span class="bnum">03</span>
+      <span class="bname">Learning Management System</span>
+      <span class="bsub">Watch. Practise. Prove it.</span>
+      <span class="bmeta"><span>EdTech</span><span>Web platform</span><span>Sandbox · AI tutor</span></span>
+      <span class="bprev">
+        <span class="thumb-stage">
+          <span class="tz" style="aspect-ratio: 16 / 10; background: #f5f8ff; color: #14213d;">
+            <span class="tz-top"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i><span class="tz-url">learn.stackuplearninghub.com/dashboard</span></span>
+            <span style="display: flex; flex: 1; min-height: 0;">
+              <span style="width: 82px; background: #fff; border-right: 1px solid #e3e9f5; padding: 8px 6px; display: flex; flex-direction: column; gap: 3px; font-size: 6.5px; color: #64748b;">
+                <span style="display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 7.5px; color: #14213d; padding-bottom: 5px;"><span style="width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, #2563eb, #4f8bff); color: #fff; display: grid; place-items: center; font-size: 6px;">▲</span>Stackup Learn</span>
+                <span style="background: #e8effe; color: #2563eb; font-weight: 700; border-radius: 5px; padding: 4px 6px;">My learning</span>
+                <span style="padding: 4px 6px;">Course catalogue</span>
+                <span style="padding: 4px 6px;">Sandbox</span>
+                <span style="padding: 4px 6px;">Leaderboard</span>
+              </span>
+              <span style="flex: 1; padding: 9px; display: flex; flex-direction: column; gap: 7px; min-width: 0;">
+                <span style="background: #fff; border: 1px solid #e3e9f5; border-radius: 8px; padding: 7px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <span style="min-width: 0; flex: 1;"><span style="font-size: 7.5px; font-weight: 700; display: block;">React Fundamentals — Lesson 12 · State</span><span style="display: block; height: 4px; border-radius: 99px; background: #e8effe; margin-top: 5px; position: relative; overflow: hidden;"><span style="position: absolute; inset: 0 32% 0 0; background: linear-gradient(90deg, #2563eb, #4f8bff); border-radius: 99px;"></span></span></span>
+                  <span style="background: #2563eb; color: #fff; border-radius: 6px; font-size: 6.5px; font-weight: 700; padding: 5px 8px;">Resume</span>
+                </span>
+                <span style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                  <span style="background: #fff; border: 1px solid #e3e9f5; border-radius: 8px; padding: 7px;"><b style="font-size: 11px; color: #2563eb;">68%</b><span style="display: block; font-size: 5.5px; color: #64748b; margin-top: 2px;">Course progress</span></span>
+                  <span style="background: #fff; border: 1px solid #e3e9f5; border-radius: 8px; padding: 7px;"><b style="font-size: 11px;">14</b><span style="display: block; font-size: 5.5px; color: #64748b; margin-top: 2px;">Sandbox exercises</span></span>
+                  <span style="background: #fff; border: 1px solid #e3e9f5; border-radius: 8px; padding: 7px;"><b style="font-size: 11px;">#6</b><span style="display: block; font-size: 5.5px; color: #64748b; margin-top: 2px;">Leaderboard rank</span></span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
+
+    <a class="brow" href="case/oms.dc.html">
+      <span class="bnum">04</span>
+      <span class="bname">Operational Management System</span>
+      <span class="bsub">Six tools retired. One source of truth.</span>
+      <span class="bmeta"><span>Operations</span><span>Web platform</span><span>6→1 tools · Auto-invoicing</span></span>
+      <span class="bprev">
+        <span class="thumb-stage">
+          <span class="tz" style="aspect-ratio: 16 / 10; background: #0f172a; color: #e2e8f0;">
+            <span class="tz-top" style="background: #0b1222; border-color: #2c3a52;"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i><span class="tz-url" style="background: #1a2439; color: #94a3b8;">oms.stackup.internal/pipeline</span></span>
+            <span style="flex: 1; padding: 9px; display: flex; flex-direction: column; gap: 7px; min-height: 0;">
+              <span style="display: flex; justify-content: space-between; align-items: center;"><span style="display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 8px; color: #fff;"><span style="width: 13px; height: 13px; border-radius: 4px; background: linear-gradient(135deg, #06b6d4, #22d3ee); color: #06222b; display: grid; place-items: center; font-size: 7px;">◆</span>Stackup OMS — Pipeline</span><span style="background: #22d3ee; color: #06222b; border-radius: 5px; font-size: 6px; font-weight: 800; padding: 3px 7px;">+ New order</span></span>
+              <span style="display: flex; gap: 6px; flex: 1; min-height: 0;">
+                <span style="flex: 1; background: #16203a; border: 1px solid #2c3a52; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 5px;"><span style="font-size: 5.5px; font-weight: 800; letter-spacing: 0.07em; color: #94a3b8;">LEAD · 4</span><span style="background: #1e293b; border: 1px solid #2c3a52; border-radius: 6px; padding: 5px; font-size: 6.5px; font-weight: 600; color: #fff;">Clinic booking app</span><span style="background: #1e293b; border: 1px solid #2c3a52; border-radius: 6px; padding: 5px; font-size: 6.5px; font-weight: 600; color: #fff;">Tuition portal</span></span>
+                <span style="flex: 1; background: #16203a; border: 1px solid #2c3a52; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 5px;"><span style="font-size: 5.5px; font-weight: 800; letter-spacing: 0.07em; color: #94a3b8;">BUILD · 2</span><span style="background: #1e293b; border: 1px solid rgba(34,211,238,0.5); border-radius: 6px; padding: 5px; font-size: 6.5px; font-weight: 600; color: #fff;">School to Home<span style="display: block; margin-top: 3px; font-size: 5.5px; color: #22d3ee; font-weight: 700;">Milestone 3 of 4</span></span><span style="background: #1e293b; border: 1px solid #2c3a52; border-radius: 6px; padding: 5px; font-size: 6.5px; font-weight: 600; color: #fff;">Swapzy</span></span>
+                <span style="flex: 1; background: #16203a; border: 1px solid #2c3a52; border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 5px;"><span style="font-size: 5.5px; font-weight: 800; letter-spacing: 0.07em; color: #94a3b8;">DELIVERED · 3</span><span style="background: #1e293b; border: 1px solid #2c3a52; border-radius: 6px; padding: 5px; font-size: 6.5px; font-weight: 600; color: #fff;">LMS<span style="display: block; margin-top: 3px; font-size: 5.5px; color: #34d399; font-weight: 700;">Paid</span></span><span style="background: #1e293b; border: 1px solid #2c3a52; border-radius: 6px; padding: 5px; font-size: 6.5px; font-weight: 600; color: #fff;">Hostel manager</span></span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
+
+    <a class="brow" href="case/pms.dc.html">
+      <span class="bnum">05</span>
+      <span class="bname">Project Management System</span>
+      <span class="bsub">The end of "any update?"</span>
+      <span class="bmeta"><span>Delivery</span><span>Web platform</span><span>Client-visible status</span></span>
+      <span class="bprev">
+        <span class="thumb-stage">
+          <span class="tz" style="aspect-ratio: 16 / 10; background: #faf8f5; color: #292524;">
+            <span class="tz-top"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i><span class="tz-url">pms.stackup.app/projects/school-to-home</span></span>
+            <span style="flex: 1; padding: 9px; display: flex; flex-direction: column; gap: 7px; min-height: 0;">
+              <span style="display: flex; justify-content: space-between; align-items: center;"><span style="display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 8px;"><span style="width: 13px; height: 13px; border-radius: 4px; background: linear-gradient(135deg, #f97316, #fb923c); color: #fff; display: grid; place-items: center; font-size: 7px;">▣</span>School to Home</span><span style="background: #fdeee0; color: #c2570b; border-radius: 99px; font-size: 5.5px; font-weight: 700; padding: 3px 7px;">Milestone 3 of 4</span></span>
+              <span style="display: flex; gap: 4px;">
+                <span style="flex: 1; height: 4px; border-radius: 99px; background: #292524;"></span>
+                <span style="flex: 1; height: 4px; border-radius: 99px; background: #292524;"></span>
+                <span style="flex: 1; height: 4px; border-radius: 99px; background: #f97316;"></span>
+                <span style="flex: 1; height: 4px; border-radius: 99px; background: #eae5de;"></span>
+              </span>
+              <span style="display: flex; flex-direction: column; gap: 5px; flex: 1;">
+                <span style="background: #fff; border: 1px solid #eae5de; border-radius: 7px; padding: 6px 8px; display: grid; grid-template-columns: 2fr 0.9fr 1fr; gap: 6px; align-items: center; font-size: 6.5px; font-weight: 600;"><span>Parent app — live map</span><span style="display: flex; align-items: center; gap: 3px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 4.5px; display: grid; place-items: center; font-weight: 700;">AD</span>Adil</span><span style="background: #fdeee0; color: #c2570b; border-radius: 99px; padding: 2px 6px; font-size: 5.5px; font-weight: 700; width: max-content;">In review</span></span>
+                <span style="background: #fff; border: 1px solid #eae5de; border-radius: 7px; padding: 6px 8px; display: grid; grid-template-columns: 2fr 0.9fr 1fr; gap: 6px; align-items: center; font-size: 6.5px; font-weight: 600;"><span>RFID attendance sync</span><span style="display: flex; align-items: center; gap: 3px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0e9f6e; color: #fff; font-size: 4.5px; display: grid; place-items: center; font-weight: 700;">ME</span>Meera</span><span style="background: #e3ecfd; color: #2563eb; border-radius: 99px; padding: 2px 6px; font-size: 5.5px; font-weight: 700; width: max-content;">In progress</span></span>
+                <span style="background: #fff; border: 1px solid #eae5de; border-radius: 7px; padding: 6px 8px; display: grid; grid-template-columns: 2fr 0.9fr 1fr; gap: 6px; align-items: center; font-size: 6.5px; font-weight: 600;"><span>Admin — subscriptions</span><span style="display: flex; align-items: center; gap: 3px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 4.5px; display: grid; place-items: center; font-weight: 700;">RA</span>Rahul</span><span style="background: #dcf2e3; color: #15803d; border-radius: 99px; padding: 2px 6px; font-size: 5.5px; font-weight: 700; width: max-content;">Done</span></span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
+    <a class="brow" href="case/cleanify.dc.html">
+      <span class="bnum">06</span>
+      <span class="bname">Cleanify</span>
+      <span class="bsub">Nine steps to book became three.</span>
+      <span class="bmeta"><span>Service platform</span><span>Web + mobile</span><span>+38% bookings · 4.9★</span></span>
+      <span class="bprev">
+        <span class="thumb-stage">
+          <span class="tz" style="aspect-ratio: 16 / 10; background: #f2faf9; color: #134e4a;">
+            <span class="tz-top"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i><span class="tz-url">cleanify.app/book</span></span>
+            <span style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 7px; min-height: 0;">
+              <span style="display: flex; justify-content: space-between; align-items: center;"><span style="display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 8.5px;"><span style="width: 13px; height: 13px; border-radius: 4px; background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #fff; display: grid; place-items: center; font-size: 7px;">✦</span>Cleanify — Book a clean</span><span style="background: #0d9488; color: #fff; border-radius: 6px; font-size: 6px; font-weight: 700; padding: 3px 8px;">Book now</span></span>
+              <span style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                <span style="background: #fff; border: 1px solid #d8ece9; border-radius: 8px; padding: 7px;"><b style="font-size: 11px; color: #0d9488;">3</b><span style="display: block; font-size: 5.5px; color: #5d7a76; margin-top: 2px;">Steps to book</span></span>
+                <span style="background: #fff; border: 1px solid #d8ece9; border-radius: 8px; padding: 7px;"><b style="font-size: 11px;">4.9★</b><span style="display: block; font-size: 5.5px; color: #5d7a76; margin-top: 2px;">Avg cleaner rating</span></span>
+                <span style="background: #fff; border: 1px solid #d8ece9; border-radius: 8px; padding: 7px;"><b style="font-size: 11px;">Live</b><span style="display: block; font-size: 5.5px; color: #5d7a76; margin-top: 2px;">Availability</span></span>
+              </span>
+              <span style="background: #fff; border: 1px solid #d8ece9; border-radius: 8px; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 6.5px; font-weight: 600;"><span style="display: flex; align-items: center; gap: 4px;"><span style="width: 11px; height: 11px; border-radius: 50%; background: #0d9488; color: #fff; font-size: 4.5px; display: grid; place-items: center; font-weight: 700;">PL</span>Priya L. · Deep clean</span><span style="color: #0d9488; font-weight: 700;">Today 2:00 pm</span></span>
+              <span style="background: #fff; border: 1px solid #d8ece9; border-radius: 8px; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 6.5px; font-weight: 600;"><span style="display: flex; align-items: center; gap: 4px;"><span style="width: 11px; height: 11px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 4.5px; display: grid; place-items: center; font-weight: 700;">JM</span>Jos M. · Standard clean</span><span style="color: #0d9488; font-weight: 700;">Today 4:30 pm</span></span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
+    </div>
+    </div>
+  </section>
+
+  <section class="poster">
+    <p class="poster-k">Chapter 02 · The filter</p>
+    <h2 class="poster-no">"No."</h2>
+    <p class="poster-p">No to clone apps. No to fake deadlines. No to invoices you didn't see coming. We say no a lot — it's the reason our yes means something, and the reason founders trust us with the ideas that deserve to exist.</p>
+  </section>
+
+  <section class="section" id="services">
+    <span class="kicker">Chapter 03 · Craft</span>
+    <h2 class="section-head">Five crafts. One team.</h2>
+    <div class="steps svc3">
+      <div class="step"><p class="step-num">01</p><h3>UI/UX design</h3><p>Wireframes, flows and full interface design — with your brand and your real content, never placeholder text.</p></div>
+      <div class="step"><p class="step-num">02</p><h3>Product design</h3><p>End-to-end shaping of web and mobile products: the first user, what version one needs, and what it doesn't.</p></div>
+      <div class="step"><p class="step-num">03</p><h3>Web development</h3><p>Dashboards, platforms and marketplaces — with the payments, maps and real-time features day one demands.</p></div>
+      <div class="step"><p class="step-num">04</p><h3>Mobile development</h3><p>Android and iOS apps shipped by the same team that built your web side — one codebase where it makes sense.</p></div>
+      <div class="step"><p class="step-num">05</p><h3>Handoff &amp; design systems</h3><p>Documented flows, components and specs any developer can pick up without a meeting.</p></div>
+    </div>
+    <div class="stack-row" aria-label="Industries served">
+      <span class="tag tag-outline">Education &amp; EdTech</span>
+      <span class="tag tag-outline">School transport &amp; safety</span>
+      <span class="tag tag-outline">E-commerce &amp; marketplaces</span>
+      <span class="tag tag-outline">Operations &amp; internal tools</span>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section" id="process">
+    <span class="kicker">Chapter 04 · Method</span>
+    <h2 class="section-head">We earn trust before we earn money.</h2>
+    <div class="steps">
+      <div class="step"><p class="step-num">01</p><h3>Discovery call</h3><p>Forty minutes of hard questions — the idea, the first user, the money. You leave with an honest verdict, not a pitch.</p></div>
+      <div class="step"><p class="step-num">02</p><h3>App Launch Kit</h3><p>The next working day: competitor scan, version-one scope, running costs, a launch plan and your main screen, designed.</p></div>
+      <div class="step"><p class="step-num">03</p><h3>Price &amp; contract</h3><p>One fixed number for a written scope. Anything outside it is quoted before work starts — no surprise invoices.</p></div>
+      <div class="step"><p class="step-num">04</p><h3>Build &amp; launch</h3><p>A weekly update on a fixed day. Design sign-off, a test build on your own device, then the stores.</p></div>
+      <div class="step"><p class="step-num">05</p><h3>Growth plan</h3><p>The launch plan from week one becomes a monthly engine for users, updates and upkeep.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<section class="band" id="growth">
+  <div class="wrap">
+    <span class="kicker">Chapter 05 · After launch</span>
+    <h2 class="band-head">Launch day isn't the finish line. <em>It's the starting gun.</em></h2>
+    <p class="band-sub">Launch is where most apps go quiet. Ours ship with a monthly engine — marketing and upkeep together, one report and one call, on the same date every month.</p>
+    <div class="band-cols">
+      <div>
+        <h3>Marketing</h3>
+        <ul>
+          <li>Ad account setup and management — Meta and Google</li>
+          <li>Creative production at an agreed monthly volume</li>
+          <li>Landing pages and campaign funnels</li>
+          <li>WhatsApp campaign automation</li>
+          <li>App store listing optimisation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Upkeep</h3>
+        <ul>
+          <li>Hosting, domain and SSL managed and renewed on time</li>
+          <li>OS compatibility and store policy compliance</li>
+          <li>Bug fixes and small content changes</li>
+          <li>Backups and uptime monitoring</li>
+          <li>A monthly report and a call, same date every month</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="contact">
+  <div class="wrap">
+    <h3><span class="line">Bring us the idea.</span> <span class="line">We'll bring the honesty.</span></h3>
+    <div class="row">
+      <a class="btn btn-ghost" href="mailto:info@stackuplearninghub.com" style="text-decoration: none;">Book a call</a>
+      <span class="mail">info@stackuplearninghub.com · +91 99951 44217</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>stackup — UI/UX, product design and development for startups and schools.</footer>
+</div>
+</x-dc>
+</body>
+</html>

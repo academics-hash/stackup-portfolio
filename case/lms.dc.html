@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/styles.css">
+<script src="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/_ds_bundle.js"></script>
+<title>Learning Management System — stackup</title>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+.rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
+.kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.hero { padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(36px, 4.8vw, 64px); line-height: 1.06; letter-spacing: -0.02em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.sub { font-size: 17px; line-height: var(--leading); max-width: 58ch; margin: calc(1.5 * var(--leading) - 1cap) 0 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); text-box: trim-both cap alphabetic; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--leading); }
+.section { padding: calc(2.5 * var(--leading)) 0; }
+.section-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 72px);
+  margin-top: calc(1.5 * var(--leading)); }
+.plan-cols > div { border-top: 2px solid var(--color-divider); }
+.plan-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px;
+  line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.plan-cols li { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.plan-cols ul { margin: var(--half) 0 0; padding: 0; list-style: none; }
+.plan-cols li { position: relative; padding-left: 24px; }
+.plan-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+.shot { margin: calc(1.5 * var(--leading)) 0 0; }
+.shot-cap { font-size: 13px; line-height: var(--leading); letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: var(--half); }
+.next { display: flex; justify-content: space-between; gap: var(--leading); flex-wrap: wrap;
+  padding: calc(2 * var(--leading)) 0; font-family: var(--font-heading); font-weight: 700; font-size: 15px;
+  letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 880px) { .plan-cols { grid-template-columns: 1fr; } .a-side { display: none; } }
+/* — LMS product UI (blue, clean SaaS) — */
+.app, .app * { box-sizing: border-box; }
+.app { --p: #2563eb; --ok: #10b981; --appbg: #f5f8ff; --card: #ffffff; --ink: #14213d; --mut: #64748b; --line: #e3e9f5;
+  background: var(--appbg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-radius: 14px; box-shadow: 0 18px 44px rgba(20, 33, 61, 0.16); overflow: hidden;
+  display: flex; flex-direction: column; width: 100%; max-width: 980px; }
+.a-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line); flex: none; }
+.a-dots { display: flex; gap: 6px; }
+.a-dots i { width: 10px; height: 10px; border-radius: 50%; }
+.a-url { flex: 1; background: #eef2fb; border-radius: 99px; padding: 5px 14px; font-size: 10px; color: var(--mut); }
+.a-body { display: flex; flex: 1; min-height: 0; }
+.a-side { width: 168px; background: #fff; border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; flex: none; }
+.a-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 12.5px; padding: 4px 10px 14px; color: var(--ink); }
+.a-brand i { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, #2563eb, #4f8bff); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
+.a-item { padding: 8px 10px; border-radius: 9px; font-size: 11px; color: var(--mut); }
+.a-item.on { background: #e8effe; color: var(--p); font-weight: 700; }
+.a-main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.a-h { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.a-btn { background: var(--p); color: #fff; border-radius: 9px; font-size: 11px; font-weight: 700; padding: 7px 13px; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35); }
+.a-btn.lite { background: #fff; color: var(--p); border: 1px solid var(--line); box-shadow: none; }
+.a-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.a-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(20, 33, 61, 0.04); }
+.a-num { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
+.a-num.p { color: var(--p); } .a-num.warn { color: #dc2626; }
+.a-lab { font-size: 9.5px; color: var(--mut); margin-top: 3px; }
+.a-bar { height: 7px; border-radius: 99px; background: #e8effe; position: relative; overflow: hidden; }
+.a-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, #2563eb, #4f8bff); }
+.a-chip { font-size: 9.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; width: max-content; }
+.a-chip.ok { background: #d9f2e7; color: #067a52; }
+.a-chip.risk { background: #fde8e8; color: #b91c1c; }
+.a-chip.blue { background: #e8effe; color: #2563eb; }
+.a-th, .a-tr { display: grid; gap: 10px; align-items: center; font-size: 11.5px; }
+.a-th { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); padding: 0 12px 6px; }
+.a-tr { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.a-tr + .a-tr { margin-top: 6px; }
+.a-av { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.a-av i { width: 24px; height: 24px; border-radius: 50%; font-style: normal; display: grid; place-items: center; font-size: 9.5px; font-weight: 700; color: #fff; flex: none; }
+.a-code { background: #0f1a33; color: #dbe6ff; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10.5px; line-height: 1.75; padding: 14px; border-radius: 12px; flex: 1; min-height: 0; overflow: hidden; }
+.a-code .kw { color: #7aa2ff; } .a-code .fn { color: #ffd479; } .a-code .st { color: #7ce0b8; }
+.a-ai { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 10px; font-size: 10.5px; line-height: 1.55; }
+.a-ai.bot { background: #e8effe; border-color: #d4e2fd; }
+.a-ai .who { font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--p); display: block; margin-bottom: 3px; }
+</style>
+</helmet>
+
+<nav class="nav">
+  <span class="nav-brand">stackup</span>
+  <a href="../StackUp%20Portfolio.dc.html">← All work</a>
+</nav>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Case study · EdTech</span>
+    <h1 class="display">Learning Management System</h1>
+    <p class="sub">Most online course platforms stop at video delivery. Learners have nowhere to practise what they just watched, and institutions have no visibility into how their students actually perform. This platform combines course purchase and delivery with hands-on practice, tests, an AI tutor, and performance dashboards for HODs and administrators.</p>
+    <div class="tags">
+      <span class="tag tag-neutral">Product design</span>
+      <span class="tag tag-neutral">UI/UX</span>
+      <span class="tag tag-neutral">Development</span>
+      <span class="tag tag-accent">Web platform</span>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">01 · Learner</span>
+    <h2 class="section-head">From lesson straight into practice</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">learn.stackuplearninghub.com/dashboard</span></div>
+        <div class="a-body">
+          <div class="a-side">
+            <div class="a-brand"><i>▲</i>Stackup Learn</div>
+            <div class="a-item on">My learning</div>
+            <div class="a-item">Course catalogue</div>
+            <div class="a-item">Sandbox</div>
+            <div class="a-item">Assessments</div>
+            <div class="a-item">Leaderboard</div>
+            <div class="a-item">Certificates</div>
+          </div>
+          <div class="a-main">
+            <div class="a-h">Welcome back, Aparna <span class="a-btn lite">Browse courses</span></div>
+            <div class="a-card" style="display: flex; justify-content: space-between; align-items: center; gap: 14px;">
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-size: 12.5px; font-weight: 700;">React Fundamentals — Lesson 12 · State</div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: 9px;"><span class="a-bar" style="flex: 1;"><i style="width: 68%;"></i></span><span style="font-size: 10px; font-weight: 700; color: var(--p);">68%</span></div>
+              </div>
+              <span class="a-btn">Resume lesson</span>
+            </div>
+            <div class="a-cards">
+              <div class="a-card"><div class="a-num p">14</div><div class="a-lab">Sandbox exercises completed</div></div>
+              <div class="a-card"><div class="a-num">86%</div><div class="a-lab">Average test score</div></div>
+              <div class="a-card"><div class="a-num">#6</div><div class="a-lab">Leaderboard · CS Sem 5</div></div>
+            </div>
+            <div>
+              <div class="a-th" style="grid-template-columns: 2.2fr 1fr 0.9fr;"><span>Up next</span><span>Type</span><span></span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 1fr 0.9fr;"><span>Practice — useState exercises</span><span class="a-chip blue">Sandbox</span><span class="a-btn lite">Open</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 1fr 0.9fr;"><span>Module test — Components</span><span class="a-chip ok">Test · 20 min</span><span class="a-btn lite">Start</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">Learner dashboard — progress, sandbox and assessments in one place</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">02 · Sandbox &amp; AI tutor</span>
+    <h2 class="section-head">Practise with help on tap</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">learn.stackuplearninghub.com/sandbox/counter-with-state</span></div>
+        <div class="a-body">
+          <div class="a-main" style="flex-direction: row; gap: 14px;">
+            <div style="flex: 1.25; display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+              <div class="a-h" style="font-size: 12.5px;">Exercise 3 — Counter with state <span class="a-chip blue">2 of 3 checks passing</span></div>
+              <div class="a-code"><span class="kw">function</span> <span class="fn">Counter</span>() {<br>&nbsp;&nbsp;<span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(0);<br>&nbsp;&nbsp;<span class="kw">return</span> (<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;button onClick={() =&gt; <span class="fn">setCount</span>(count + 1)}&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">Clicked {count} times</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/button&gt;<br>&nbsp;&nbsp;);<br>}</div>
+              <div style="display: flex; gap: 8px;"><span class="a-btn">▶ Run</span><span class="a-btn lite">Submit answer</span></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+              <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mut);">AI tutor</div>
+              <div class="a-ai">Why does my counter reset when the page re-renders?</div>
+              <div class="a-ai bot"><span class="who">Tutor</span>State lives inside the component instance. If the whole page reloads, the instance is recreated — persist it with localStorage or lift the state up. Want a hint for exercise 3?</div>
+              <div class="a-ai" style="color: var(--mut); margin-top: auto;">Ask anything about this lesson…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">Built-in sandbox with the AI tutor answering at the point of doubt</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">03 · Oversight</span>
+    <h2 class="section-head">HODs see the batch, admins see the platform</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">learn.stackuplearninghub.com/hod/cs-sem-5</span></div>
+        <div class="a-body">
+          <div class="a-side">
+            <div class="a-brand"><i>▲</i>Stackup Learn</div>
+            <div class="a-item on">CS — Semester 5</div>
+            <div class="a-item">CS — Semester 3</div>
+            <div class="a-item">EC — Semester 5</div>
+            <div class="a-item">Reports</div>
+            <div class="a-item">Exports</div>
+          </div>
+          <div class="a-main">
+            <div class="a-h">CS — Semester 5 <span class="a-chip risk">5 students falling behind</span></div>
+            <div class="a-cards">
+              <div class="a-card"><div class="a-num">48</div><div class="a-lab">Students in batch</div></div>
+              <div class="a-card"><div class="a-num p">81%</div><div class="a-lab">Average completion</div></div>
+              <div class="a-card"><div class="a-num warn">5</div><div class="a-lab">At risk this week</div></div>
+            </div>
+            <div>
+              <div class="a-th" style="grid-template-columns: 1.7fr 1.4fr 0.8fr 1fr;"><span>Student</span><span>Progress</span><span>Last test</span><span>Status</span></div>
+              <div class="a-tr" style="grid-template-columns: 1.7fr 1.4fr 0.8fr 1fr;"><span class="a-av"><i style="background: #2563eb;">AK</i>Aparna K.</span><span class="a-bar"><i style="width: 92%;"></i></span><span>88%</span><span class="a-chip ok">On track</span></div>
+              <div class="a-tr" style="grid-template-columns: 1.7fr 1.4fr 0.8fr 1fr;"><span class="a-av"><i style="background: #10b981;">VR</i>Vishnu R.</span><span class="a-bar"><i style="width: 64%;"></i></span><span>71%</span><span class="a-chip ok">On track</span></div>
+              <div class="a-tr" style="grid-template-columns: 1.7fr 1.4fr 0.8fr 1fr;"><span class="a-av"><i style="background: #dc2626;">SP</i>Sneha P.</span><span class="a-bar"><i style="width: 31%; background: #dc2626;"></i></span><span>42%</span><span class="a-chip risk">At risk</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">HOD dashboard — batch and department-level performance</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">Scope &amp; outcome</span>
+    <h2 class="section-head">What we delivered</h2>
+    <div class="plan-cols">
+      <div>
+        <h3>Scope of work</h3>
+        <ul>
+          <li>Accounts, course catalogue and purchase flow</li>
+          <li>Dedicated experience for school students, separate from general learners</li>
+          <li>Sandbox practice area, question tests and assessments</li>
+          <li>AI tutor supporting learners while they study and practise</li>
+          <li>Leaderboard and performance tracking</li>
+          <li>HOD and admin dashboards</li>
+          <li>Wireframes, full UI design and developer handoff</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outcome</h3>
+        <ul>
+          <li>Learning, practice and assessment sit in one place — learners move from a lesson straight into the sandbox</li>
+          <li>Leaderboard and tracking give learners a reason to keep going and HODs a clear view of the batch</li>
+          <li>The AI tutor answers doubts as they come up, without waiting for an instructor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule2">
+  <div class="next"><a href="swapzy.dc.html">← Swapzy</a><a href="oms.dc.html">Next — Operational Management System →</a></div>
+</div>
+</x-dc>
+</body>
+</html>

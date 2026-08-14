@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/styles.css">
+<script src="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/_ds_bundle.js"></script>
+<title>Operational Management System — stackup</title>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+.rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
+.kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.hero { padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(36px, 4.8vw, 64px); line-height: 1.06; letter-spacing: -0.02em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.sub { font-size: 17px; line-height: var(--leading); max-width: 58ch; margin: calc(1.5 * var(--leading) - 1cap) 0 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); text-box: trim-both cap alphabetic; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--leading); }
+.section { padding: calc(2.5 * var(--leading)) 0; }
+.section-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 72px);
+  margin-top: calc(1.5 * var(--leading)); }
+.plan-cols > div { border-top: 2px solid var(--color-divider); }
+.plan-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px;
+  line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.plan-cols li { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.plan-cols ul { margin: var(--half) 0 0; padding: 0; list-style: none; }
+.plan-cols li { position: relative; padding-left: 24px; }
+.plan-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+.shot { margin: calc(1.5 * var(--leading)) 0 0; }
+.shot-cap { font-size: 13px; line-height: var(--leading); letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: var(--half); }
+.next { display: flex; justify-content: space-between; gap: var(--leading); flex-wrap: wrap;
+  padding: calc(2 * var(--leading)) 0; font-family: var(--font-heading); font-weight: 700; font-size: 15px;
+  letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 880px) { .plan-cols { grid-template-columns: 1fr; } .a-side { display: none; } }
+/* — OMS product UI (dark ops console, cyan accent) — */
+.app, .app * { box-sizing: border-box; }
+.app { --p: #22d3ee; --appbg: #0f172a; --card: #1e293b; --ink: #e2e8f0; --mut: #94a3b8; --line: #2c3a52;
+  background: var(--appbg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-radius: 14px; box-shadow: 0 18px 44px rgba(2, 8, 23, 0.45); overflow: hidden;
+  display: flex; flex-direction: column; width: 100%; max-width: 980px; }
+.a-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0b1222; border-bottom: 1px solid var(--line); flex: none; }
+.a-dots { display: flex; gap: 6px; }
+.a-dots i { width: 10px; height: 10px; border-radius: 50%; }
+.a-url { flex: 1; background: #1a2439; border-radius: 99px; padding: 5px 14px; font-size: 10px; color: var(--mut); }
+.a-body { display: flex; flex: 1; min-height: 0; }
+.a-side { width: 162px; background: #0b1222; border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; flex: none; }
+.a-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 12.5px; padding: 4px 10px 14px; color: #fff; }
+.a-brand i { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, #06b6d4, #22d3ee); color: #06222b; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
+.a-item { padding: 8px 10px; border-radius: 9px; font-size: 11px; color: var(--mut); }
+.a-item.on { background: rgba(34, 211, 238, 0.12); color: var(--p); font-weight: 700; }
+.a-main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.a-h { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.a-btn { background: var(--p); color: #06222b; border-radius: 9px; font-size: 11px; font-weight: 800; padding: 7px 13px; }
+.a-btn.lite { background: transparent; color: var(--p); border: 1px solid var(--line); }
+.a-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.a-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.a-num { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; color: #fff; }
+.a-num.p { color: var(--p); } .a-num.warn { color: #fb7185; }
+.a-lab { font-size: 9.5px; color: var(--mut); margin-top: 3px; }
+.a-chip { font-size: 9.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; width: max-content; }
+.a-chip.ok { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+.a-chip.warn { background: rgba(251, 191, 36, 0.16); color: #fbbf24; }
+.a-chip.cy { background: rgba(34, 211, 238, 0.14); color: #22d3ee; }
+.a-chip.risk { background: rgba(251, 113, 133, 0.16); color: #fb7185; }
+.a-cols { display: flex; gap: 10px; flex: 1; min-height: 0; }
+.a-col { flex: 1; background: #16203a; border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.a-colh { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mut); display: flex; justify-content: space-between; }
+.a-task { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px; font-size: 10.5px; font-weight: 600; color: #fff; display: flex; flex-direction: column; gap: 6px; }
+.a-task small { font-size: 9px; font-weight: 500; color: var(--mut); }
+.a-task.hot { border-color: rgba(34, 211, 238, 0.5); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25); }
+.a-th, .a-tr { display: grid; gap: 10px; align-items: center; font-size: 11.5px; }
+.a-th { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); padding: 0 12px 6px; }
+.a-tr { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; color: #fff; }
+.a-tr + .a-tr { margin-top: 6px; }
+.a-mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10.5px; color: var(--p); }
+</style>
+</helmet>
+
+<nav class="nav">
+  <span class="nav-brand">stackup</span>
+  <a href="../StackUp%20Portfolio.dc.html">← All work</a>
+</nav>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Case study · Operations</span>
+    <h1 class="display">Operational Management System</h1>
+    <p class="sub">Operations spread across spreadsheets, a chat app and three SaaS tools — nobody had a single view of what was in flight, and invoicing lagged delivery by weeks. The OMS centralises client orders, project pipelines, invoicing and delivery tracking in one dashboard, with invoices generated automatically off delivery milestones.</p>
+    <div class="tags">
+      <span class="tag tag-neutral">Product design</span>
+      <span class="tag tag-neutral">Development</span>
+      <span class="tag tag-neutral">Data &amp; analytics</span>
+      <span class="tag tag-accent">Web platform</span>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">01 · Pipeline</span>
+    <h2 class="section-head">Everything in flight, on one board</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">oms.stackup.internal/pipeline</span></div>
+        <div class="a-body">
+          <div class="a-side">
+            <div class="a-brand"><i>◆</i>Stackup OMS</div>
+            <div class="a-item on">Pipeline</div>
+            <div class="a-item">Invoices</div>
+            <div class="a-item">Clients</div>
+            <div class="a-item">Deliveries</div>
+            <div class="a-item">Reports</div>
+          </div>
+          <div class="a-main">
+            <div class="a-h">Pipeline — August <span class="a-btn">+ New order</span></div>
+            <div class="a-cols">
+              <div class="a-col"><span class="a-colh">Lead <span>4</span></span>
+                <div class="a-task">Clinic booking app<small>Discovery call — Thu 4 pm</small></div>
+                <div class="a-task">Tuition centre portal<small>Launch kit in production</small></div>
+              </div>
+              <div class="a-col"><span class="a-colh">Scoped <span>2</span></span>
+                <div class="a-task">Catering order app<small>Awaiting advance</small><span class="a-chip warn">Day 5 of 7</span></div>
+              </div>
+              <div class="a-col"><span class="a-colh">Build <span>2</span></span>
+                <div class="a-task hot">School to Home<small>Owner — Delivery · due Fri</small><span class="a-chip cy">Milestone 3 of 4</span></div>
+                <div class="a-task">Swapzy<small>Design sign-off pending</small></div>
+              </div>
+              <div class="a-col"><span class="a-colh">Delivered <span>3</span></span>
+                <div class="a-task">LMS<small>Invoiced on delivery</small><span class="a-chip ok">Paid</span></div>
+                <div class="a-task">Hostel manager<small>Handover complete</small><span class="a-chip ok">Paid</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">Unified pipeline — live status, ownership and delivery dates from lead to invoice</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">02 · Invoicing</span>
+    <h2 class="section-head">Invoices fire on delivery, not weeks later</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">oms.stackup.internal/invoices</span></div>
+        <div class="a-body">
+          <div class="a-side">
+            <div class="a-brand"><i>◆</i>Stackup OMS</div>
+            <div class="a-item">Pipeline</div>
+            <div class="a-item on">Invoices</div>
+            <div class="a-item">Clients</div>
+            <div class="a-item">Deliveries</div>
+            <div class="a-item">Reports</div>
+          </div>
+          <div class="a-main">
+            <div class="a-h">Invoices <span class="a-btn lite">Export</span></div>
+            <div class="a-cards">
+              <div class="a-card"><div class="a-num">9</div><div class="a-lab">Issued this month</div></div>
+              <div class="a-card"><div class="a-num p">7</div><div class="a-lab">Paid</div></div>
+              <div class="a-card"><div class="a-num warn">2</div><div class="a-lab">Overdue</div></div>
+              <div class="a-card"><div class="a-num">0</div><div class="a-lab">Awaiting generation</div></div>
+            </div>
+            <div>
+              <div class="a-th" style="grid-template-columns: 0.8fr 2.2fr 0.8fr 0.9fr 1.2fr;"><span>No.</span><span>Project · milestone</span><span>Issued</span><span>Status</span><span>Trigger</span></div>
+              <div class="a-tr" style="grid-template-columns: 0.8fr 2.2fr 0.8fr 0.9fr 1.2fr;"><span class="a-mono">INV-118</span><span>School to Home · Design sign-off</span><span>Aug 04</span><span class="a-chip ok">Paid</span><span class="a-chip cy">Auto — milestone</span></div>
+              <div class="a-tr" style="grid-template-columns: 0.8fr 2.2fr 0.8fr 0.9fr 1.2fr;"><span class="a-mono">INV-119</span><span>LMS · Launch &amp; handover</span><span>Aug 09</span><span class="a-chip ok">Paid</span><span class="a-chip cy">Auto — milestone</span></div>
+              <div class="a-tr" style="grid-template-columns: 0.8fr 2.2fr 0.8fr 0.9fr 1.2fr;"><span class="a-mono">INV-120</span><span>Swapzy · Test build</span><span>Aug 12</span><span class="a-chip warn">Sent</span><span class="a-chip cy">Auto — milestone</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">Milestone-triggered invoicing with payment status at a glance</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">Scope &amp; outcome</span>
+    <h2 class="section-head">What we delivered</h2>
+    <div class="plan-cols">
+      <div>
+        <h3>Scope of work</h3>
+        <ul>
+          <li>Order lifecycle mapped from lead to invoice with the operations team</li>
+          <li>Unified pipeline board — live status, ownership, delivery dates</li>
+          <li>Automated invoice generation off delivery milestones</li>
+          <li>Analytics layer for utilisation and pipeline health</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outcome</h3>
+        <ul>
+          <li>Six tools replaced with one dashboard</li>
+          <li>Time spent on status reporting cut by 70%</li>
+          <li>Invoicing on delivery instead of weeks later</li>
+          <li>Full visibility of every order, for everyone</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule2">
+  <div class="next"><a href="lms.dc.html">← Learning Management System</a><a href="pms.dc.html">Next — Project Management System →</a></div>
+</div>
+</x-dc>
+</body>
+</html>

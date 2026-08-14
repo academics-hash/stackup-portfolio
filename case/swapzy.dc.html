@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/styles.css">
+<script src="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/_ds_bundle.js"></script>
+<title>Swapzy — stackup</title>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+.rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
+.kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.hero { padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(36px, 4.8vw, 64px); line-height: 1.06; letter-spacing: -0.02em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.sub { font-size: 17px; line-height: var(--leading); max-width: 58ch; margin: calc(1.5 * var(--leading) - 1cap) 0 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); text-box: trim-both cap alphabetic; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--leading); }
+.section { padding: calc(2.5 * var(--leading)) 0; }
+.section-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 72px);
+  margin-top: calc(1.5 * var(--leading)); }
+.plan-cols > div { border-top: 2px solid var(--color-divider); }
+.plan-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px;
+  line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.plan-cols li { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.plan-cols ul { margin: var(--half) 0 0; padding: 0; list-style: none; }
+.plan-cols li { position: relative; padding-left: 24px; }
+.plan-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+.shot-cap { font-size: 13px; line-height: var(--leading); letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: var(--half); }
+.phones { display: flex; gap: clamp(24px, 4vw, 64px); flex-wrap: wrap; align-items: flex-start; margin-top: calc(1.5 * var(--leading)); }
+.phones figure { margin: 0; }
+.phones figcaption { max-width: 234px; }
+.next { display: flex; justify-content: space-between; gap: var(--leading); flex-wrap: wrap;
+  padding: calc(2 * var(--leading)) 0; font-family: var(--font-heading); font-weight: 700; font-size: 15px;
+  letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 880px) { .plan-cols { grid-template-columns: 1fr; } }
+/* — Swapzy product UI — */
+.ph-frame, .ph-frame * { box-sizing: border-box; }
+.ph-frame { width: 234px; background: #101418; border-radius: 32px; padding: 8px; box-shadow: 0 20px 44px rgba(16, 20, 24, 0.32); }
+.ph-scr { background: #f8f7fc; border-radius: 25px; overflow: hidden; display: flex; flex-direction: column; aspect-ratio: 9 / 18.6;
+  color: #1c1433; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ph-status { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 600; padding: 8px 16px 2px; flex: none; }
+.sz-head { padding: 8px 14px 10px; display: flex; align-items: center; gap: 8px; flex: none; }
+.sz-logo { width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.sz-head b { font-size: 14px; letter-spacing: -0.01em; }
+.sz-head .ico { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 1px solid #e9e4f5; display: grid; place-items: center; font-size: 10px; }
+.sz-search { margin: 0 12px; background: #fff; border: 1px solid #e9e4f5; border-radius: 12px; padding: 8px 12px; font-size: 10px; color: #8b80a5; display: flex; gap: 7px; align-items: center; flex: none; }
+.sz-chips { display: flex; gap: 6px; padding: 9px 12px; flex-wrap: nowrap; overflow: hidden; flex: none; }
+.sz-chip { font-size: 9px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: #fff; border: 1px solid #e9e4f5; color: #4a3d6b; white-space: nowrap; }
+.sz-chip.on { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.sz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 2px 12px 12px; flex: 1; min-height: 0; }
+.sz-item { background: #fff; border: 1px solid #e9e4f5; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(28, 20, 51, 0.05); }
+.sz-item .im { flex: 1.4; min-height: 38px; display: grid; place-items: center; font-size: 20px; }
+.sz-item .tx { padding: 7px 8px 8px; display: flex; flex-direction: column; gap: 3px; }
+.sz-item .nm { font-size: 9.5px; font-weight: 600; }
+.sz-item .pr { font-size: 11px; font-weight: 800; color: #7c3aed; }
+.sz-ver { display: flex; align-items: center; gap: 3px; font-size: 8px; font-weight: 700; color: #067a52; }
+.sz-ver i { width: 10px; height: 10px; border-radius: 50%; background: #10b981; color: #fff; font-style: normal; display: grid; place-items: center; font-size: 7px; }
+.sz-tab { display: flex; justify-content: space-around; align-items: center; padding: 9px 10px 12px; background: #fff; border-top: 1px solid #e9e4f5; font-size: 8px; font-weight: 600; color: #8b80a5; flex: none; }
+.sz-tab .on { color: #7c3aed; }
+.sz-tab .sell { width: 34px; height: 34px; border-radius: 50%; background: #7c3aed; color: #fff; display: grid; place-items: center; font-size: 16px; margin-top: -18px; box-shadow: 0 6px 14px rgba(124, 58, 237, 0.45); }
+.sz-field { margin: 0 12px; background: #fff; border: 1px solid #e9e4f5; border-radius: 12px; padding: 9px 12px; font-size: 10.5px; flex: none; }
+.sz-field small { display: block; font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #8b80a5; margin-bottom: 2px; }
+.sz-photos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin: 0 12px; flex: none; }
+.sz-photos div { aspect-ratio: 1; border-radius: 12px; }
+.sz-cta { margin: auto 12px 12px; background: linear-gradient(135deg, #7c3aed, #9333ea); color: #fff; border-radius: 14px; padding: 12px; text-align: center; font-size: 11px; font-weight: 700; box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4); flex: none; }
+.sz-step { display: flex; align-items: center; gap: 9px; margin: 0 12px; background: #fff; border: 1px solid #e9e4f5; border-radius: 12px; padding: 10px 11px; font-size: 10px; font-weight: 600; flex: none; }
+.sz-step .n { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 800; flex: none; }
+.sz-step .n.done { background: #10b981; color: #fff; }
+.sz-step .n.now { background: #7c3aed; color: #fff; }
+.sz-step .n.todo { background: #efeaf9; color: #8b80a5; }
+.sz-step .tick { margin-left: auto; font-size: 9px; color: #10b981; font-weight: 800; }
+.sz-shield { margin: 12px 12px 0; background: linear-gradient(135deg, #ede9fb, #f5f0ff); border-radius: 16px; padding: 14px 12px; text-align: center; flex: none; }
+.sz-shield .badge { width: 44px; height: 44px; margin: 0 auto 8px; border-radius: 50%; background: #7c3aed; color: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35); }
+.sz-shield b { font-size: 12px; display: block; }
+.sz-shield p { font-size: 9px; color: #6b5f8a; line-height: 1.5; margin: 4px 0 0; }
+</style>
+</helmet>
+
+<nav class="nav">
+  <span class="nav-brand">stackup</span>
+  <a href="../StackUp%20Portfolio.dc.html">← All work</a>
+</nav>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Case study · Marketplace</span>
+    <h1 class="display">Swapzy</h1>
+    <p class="sub">Buy-and-sell marketplaces lose users to trust issues: listings can be fake, and buyers and sellers have no way of knowing who is on the other side of a transaction. Swapzy is a peer-to-peer marketplace where identity is verified before anyone can transact — Aadhaar-based authentication built into onboarding, without making sign-up so heavy that people drop off.</p>
+    <div class="tags">
+      <span class="tag tag-neutral">Product design</span>
+      <span class="tag tag-neutral">UI/UX</span>
+      <span class="tag tag-neutral">Development</span>
+      <span class="tag tag-accent">Mobile app</span>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">01 · The flows</span>
+    <h2 class="section-head">Buy, sell, and prove who you are</h2>
+    <div class="phones">
+      <figure>
+        <div class="ph-frame">
+          <div class="ph-scr">
+            <div class="ph-status"><span>9:41</span><span>▲ ▂▄▆ 91%</span></div>
+            <div class="sz-head"><span class="sz-logo">S</span><b>Swapzy</b><span class="ico">♡</span><span class="ico">🔔</span></div>
+            <div class="sz-search">🔍 Search phones, sofas, bikes…</div>
+            <div class="sz-chips"><span class="sz-chip on">All</span><span class="sz-chip">Electronics</span><span class="sz-chip">Furniture</span><span class="sz-chip">Sports</span></div>
+            <div class="sz-grid">
+              <div class="sz-item"><div class="im" style="background: #ecebf3;">📱</div><div class="tx"><span class="nm">iPhone 12 · 128 GB</span><span class="pr">₹21,500</span><span class="sz-ver"><i>✓</i>Verified seller</span></div></div>
+              <div class="sz-item"><div class="im" style="background: #f3efe8;">🪑</div><div class="tx"><span class="nm">Study desk, teak</span><span class="pr">₹3,200</span><span class="sz-ver"><i>✓</i>Verified seller</span></div></div>
+              <div class="sz-item"><div class="im" style="background: #e8f1f3;">🚲</div><div class="tx"><span class="nm">Firefox cycle, 21g</span><span class="pr">₹5,800</span><span class="sz-ver"><i>✓</i>Verified seller</span></div></div>
+              <div class="sz-item"><div class="im" style="background: #f3e8ee;">🎸</div><div class="tx"><span class="nm">Yamaha F310</span><span class="pr">₹7,000</span><span class="sz-ver"><i>✓</i>Verified seller</span></div></div>
+            </div>
+            <div class="sz-tab"><span class="on">Home</span><span>Chats</span><span class="sell">+</span><span>My ads</span><span>Profile</span></div>
+          </div>
+        </div>
+        <figcaption class="shot-cap">Buyer flow — browse, search, every listing carries the verified mark</figcaption>
+      </figure>
+      <figure>
+        <div class="ph-frame">
+          <div class="ph-scr">
+            <div class="ph-status"><span>9:41</span><span>▲ ▂▄▆ 91%</span></div>
+            <div class="sz-head"><span class="sz-logo">S</span><b>New listing</b><span class="ico">✕</span></div>
+            <div class="sz-photos">
+              <div style="background: #ecebf3; display: grid; place-items: center; font-size: 18px;">📱</div>
+              <div style="border: 1.5px dashed #c9bde8; display: grid; place-items: center; color: #7c3aed; font-size: 16px;">+</div>
+              <div style="border: 1.5px dashed #e9e4f5;"></div>
+            </div>
+            <div style="height: 9px; flex: none;"></div>
+            <div class="sz-field"><small>Title</small>iPhone 12, 128 GB, black</div>
+            <div style="height: 8px; flex: none;"></div>
+            <div class="sz-field"><small>Price</small><span style="font-weight: 800; color: #7c3aed;">₹ 21,500</span></div>
+            <div style="height: 8px; flex: none;"></div>
+            <div class="sz-field"><small>Category</small>Electronics · Mobiles</div>
+            <div style="height: 8px; flex: none;"></div>
+            <div class="sz-field"><small>Condition</small>Good — minor scratches</div>
+            <div class="sz-cta">Publish listing</div>
+          </div>
+        </div>
+        <figcaption class="shot-cap">Seller flow — listing, pricing, images and management</figcaption>
+      </figure>
+      <figure>
+        <div class="ph-frame">
+          <div class="ph-scr">
+            <div class="ph-status"><span>9:41</span><span>▲ ▂▄▆ 91%</span></div>
+            <div class="sz-head"><span class="sz-logo">S</span><b>Verify your identity</b></div>
+            <div class="sz-shield">
+              <div class="badge">🛡</div>
+              <b>One-time Aadhaar verification</b>
+              <p>Your details stay private. Other users only ever see the verified mark.</p>
+            </div>
+            <div style="height: 10px; flex: none;"></div>
+            <div class="sz-step"><span class="n done">✓</span>Enter Aadhaar number<span class="tick">Done</span></div>
+            <div style="height: 7px; flex: none;"></div>
+            <div class="sz-step"><span class="n done">✓</span>OTP sent to linked mobile<span class="tick">Done</span></div>
+            <div style="height: 7px; flex: none;"></div>
+            <div class="sz-step"><span class="n now">3</span>Confirm name match</div>
+            <div class="sz-cta">Finish verification</div>
+          </div>
+        </div>
+        <figcaption class="shot-cap">Aadhaar verification — the trust and safety layer in onboarding</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">Scope &amp; outcome</span>
+    <h2 class="section-head">What we delivered</h2>
+    <div class="plan-cols">
+      <div>
+        <h3>Scope of work</h3>
+        <ul>
+          <li>Seller flow — product listing, pricing, images and listing management</li>
+          <li>Buyer flow — browse, search, product detail and purchase</li>
+          <li>Aadhaar authentication and identity verification</li>
+          <li>User accounts and profiles</li>
+          <li>Wireframes, full UI design and developer handoff</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outcome</h3>
+        <ul>
+          <li>Verified-identity onboarding gives both sides of a transaction confidence in who they are dealing with — the main trust barrier in peer-to-peer selling</li>
+          <li>Every listing carries a verified-seller mark, so trust is visible at the point of browsing, not buried in a profile</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule2">
+  <div class="next"><a href="school-to-home.dc.html">← School to Home</a><a href="lms.dc.html">Next — Learning Management System →</a></div>
+</div>
+</x-dc>
+</body>
+</html>

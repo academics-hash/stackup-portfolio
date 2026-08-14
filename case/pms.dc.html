@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/styles.css">
+<script src="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/_ds_bundle.js"></script>
+<title>Project Management System — stackup</title>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+.rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
+.kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.hero { padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(36px, 4.8vw, 64px); line-height: 1.06; letter-spacing: -0.02em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.sub { font-size: 17px; line-height: var(--leading); max-width: 58ch; margin: calc(1.5 * var(--leading) - 1cap) 0 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); text-box: trim-both cap alphabetic; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--leading); }
+.section { padding: calc(2.5 * var(--leading)) 0; }
+.section-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 72px);
+  margin-top: calc(1.5 * var(--leading)); }
+.plan-cols > div { border-top: 2px solid var(--color-divider); }
+.plan-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px;
+  line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.plan-cols li { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.plan-cols ul { margin: var(--half) 0 0; padding: 0; list-style: none; }
+.plan-cols li { position: relative; padding-left: 24px; }
+.plan-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+.shot { margin: calc(1.5 * var(--leading)) 0 0; }
+.shot-cap { font-size: 13px; line-height: var(--leading); letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: var(--half); }
+.next { display: flex; justify-content: space-between; gap: var(--leading); flex-wrap: wrap;
+  padding: calc(2 * var(--leading)) 0; font-family: var(--font-heading); font-weight: 700; font-size: 15px;
+  letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 880px) { .plan-cols { grid-template-columns: 1fr; } .a-side { display: none; } }
+/* — PMS product UI (warm neutral workspace, orange accent) — */
+.app, .app * { box-sizing: border-box; }
+.app { --p: #f97316; --pd: #c2570b; --appbg: #faf8f5; --card: #ffffff; --ink: #292524; --mut: #78716c; --line: #eae5de;
+  background: var(--appbg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-radius: 14px; box-shadow: 0 18px 44px rgba(41, 37, 36, 0.16); overflow: hidden;
+  display: flex; flex-direction: column; width: 100%; max-width: 980px; }
+.a-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line); flex: none; }
+.a-dots { display: flex; gap: 6px; }
+.a-dots i { width: 10px; height: 10px; border-radius: 50%; }
+.a-url { flex: 1; background: #f2ede6; border-radius: 99px; padding: 5px 14px; font-size: 10px; color: var(--mut); }
+.a-body { display: flex; flex: 1; min-height: 0; }
+.a-side { width: 168px; background: #fff; border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; flex: none; }
+.a-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 12.5px; padding: 4px 10px 14px; }
+.a-brand i { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, #f97316, #fb923c); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
+.a-item { padding: 8px 10px; border-radius: 9px; font-size: 11px; color: var(--mut); }
+.a-item.on { background: #fdeee0; color: var(--pd); font-weight: 700; }
+.a-main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.a-h { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.a-btn { background: var(--p); color: #fff; border-radius: 9px; font-size: 11px; font-weight: 700; padding: 7px 13px; box-shadow: 0 3px 8px rgba(249, 115, 22, 0.35); }
+.a-btn.lite { background: #fff; color: var(--pd); border: 1px solid var(--line); box-shadow: none; }
+.a-chip { font-size: 9.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; width: max-content; }
+.a-chip.ok { background: #dcf2e3; color: #15803d; }
+.a-chip.prog { background: #e3ecfd; color: #2563eb; }
+.a-chip.rev { background: #fdeee0; color: var(--pd); }
+.a-chip.gray { background: #f2ede6; color: var(--mut); }
+.a-chip.cr { background: #fde8e8; color: #b91c1c; }
+.a-th, .a-tr { display: grid; gap: 10px; align-items: center; font-size: 11.5px; }
+.a-th { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); padding: 0 12px 6px; }
+.a-tr { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.a-tr + .a-tr { margin-top: 6px; }
+.a-av { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 10.5px; }
+.a-av i { width: 22px; height: 22px; border-radius: 50%; font-style: normal; display: grid; place-items: center; font-size: 9px; font-weight: 700; color: #fff; flex: none; }
+.a-ms { display: flex; gap: 6px; margin-top: 2px; }
+.a-ms .seg { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.a-ms .bar { height: 6px; border-radius: 99px; background: #eae5de; }
+.a-ms .bar.done { background: #292524; }
+.a-ms .bar.now { background: var(--p); }
+.a-ms .lbl { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); }
+.a-ms .lbl.now { color: var(--pd); }
+.a-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 1px 2px rgba(41, 37, 36, 0.04); }
+.a-lab { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mut); }
+</style>
+</helmet>
+
+<nav class="nav">
+  <span class="nav-brand">stackup</span>
+  <a href="../StackUp%20Portfolio.dc.html">← All work</a>
+</nav>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Case study · Delivery</span>
+    <h1 class="display">Project Management System</h1>
+    <p class="sub">Client projects ran across chat threads and documents — no single place where scope, tasks, milestones and payments lined up. The PMS is built around the way an agency actually delivers: milestone boards per project, tasks with owners and deadlines, and a client-visible status view that replaces the weekly "any update?" message.</p>
+    <div class="tags">
+      <span class="tag tag-neutral">Product design</span>
+      <span class="tag tag-neutral">Development</span>
+      <span class="tag tag-accent">Web platform</span>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">01 · The board</span>
+    <h2 class="section-head">Every task has an owner and a deadline</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">pms.stackup.app/projects/school-to-home</span></div>
+        <div class="a-body">
+          <div class="a-side">
+            <div class="a-brand"><i>▣</i>Stackup PMS</div>
+            <div class="a-item on">School to Home</div>
+            <div class="a-item">Swapzy</div>
+            <div class="a-item">Catering order app</div>
+            <div class="a-item">Team workload</div>
+            <div class="a-item">Change requests</div>
+          </div>
+          <div class="a-main">
+            <div class="a-h">School to Home <span class="a-chip rev">Milestone 3 of 4 — Development</span></div>
+            <div>
+              <div class="a-th" style="grid-template-columns: 2.2fr 1.1fr 0.8fr 1.1fr;"><span>Task</span><span>Owner</span><span>Due</span><span>Status</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 1.1fr 0.8fr 1.1fr;"><span>Parent app — live map view</span><span class="a-av"><i style="background: #2563eb;">AD</i>Adil</span><span>Aug 15</span><span class="a-chip rev">In review</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 1.1fr 0.8fr 1.1fr;"><span>RFID attendance sync</span><span class="a-av"><i style="background: #0e9f6e;">ME</i>Meera</span><span>Aug 18</span><span class="a-chip prog">In progress</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 1.1fr 0.8fr 1.1fr;"><span>Admin — subscription module</span><span class="a-av"><i style="background: #7c3aed;">RA</i>Rahul</span><span>Aug 12</span><span class="a-chip ok">Done</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 1.1fr 0.8fr 1.1fr;"><span>Driver app — route replay</span><span class="a-av"><i style="background: #2563eb;">AD</i>Adil</span><span>Aug 21</span><span class="a-chip gray">Queued</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 1.1fr 0.8fr 1.1fr; border-left: 3px solid var(--p);"><span style="font-weight: 700;">CR — sibling linking</span><span>—</span><span>—</span><span class="a-chip cr">Awaiting quote approval</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">Project board — tasks, owners, deadlines, and change requests kept separate from scope</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">02 · Client view</span>
+    <h2 class="section-head">The client sees the same truth we do</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">pms.stackup.app/client/school-to-home</span></div>
+        <div class="a-body">
+          <div class="a-main">
+            <div class="a-h">School to Home — where things stand <span class="a-chip ok">On schedule</span></div>
+            <div class="a-ms">
+              <div class="seg"><div class="bar done"></div><div class="lbl">Kickoff</div></div>
+              <div class="seg"><div class="bar done"></div><div class="lbl">Design sign-off</div></div>
+              <div class="seg"><div class="bar now"></div><div class="lbl now">Development</div></div>
+              <div class="seg"><div class="bar"></div><div class="lbl">Launch &amp; handover</div></div>
+            </div>
+            <div class="a-card" style="border-left: 3px solid var(--p);">
+              <span class="a-lab">This week's update · Aug 11</span>
+              <div style="font-size: 11.5px; line-height: 1.6; margin-top: 5px;">Parent app live-tracking is in review. RFID sync is in progress and on schedule for the test build next week. Nothing needed from your side until the test build lands.</div>
+            </div>
+            <div>
+              <div class="a-th" style="grid-template-columns: 2.2fr 0.8fr 1fr;"><span>Needed from you</span><span>By</span><span>Status</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 0.8fr 1fr;"><span>Play Store account documents</span><span>Aug 20</span><span class="a-chip gray">Pending</span></div>
+              <div class="a-tr" style="grid-template-columns: 2.2fr 0.8fr 1fr;"><span>Test devices list</span><span>Aug 22</span><span class="a-chip ok">Received</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">Client-visible status — milestones, the weekly update and what's needed from whom</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">Scope &amp; outcome</span>
+    <h2 class="section-head">What we delivered</h2>
+    <div class="plan-cols">
+      <div>
+        <h3>Scope of work</h3>
+        <ul>
+          <li>Per-project milestone boards with tasks, owners and deadlines</li>
+          <li>Change requests tracked separately from the agreed scope</li>
+          <li>Client-visible status view with weekly updates</li>
+          <li>Team workload across all active projects</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outcome</h3>
+        <ul>
+          <li>One source of truth per project — scope, tasks and milestones in the same place</li>
+          <li>Clients see progress without asking, so update calls are about decisions, not status</li>
+          <li>Change requests are visible and quoted before they become work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule2">
+  <div class="next"><a href="oms.dc.html">← Operational Management System</a><a href="cleanify.dc.html">Next — Cleanify →</a></div>
+</div>
+</x-dc>
+</body>
+</html>

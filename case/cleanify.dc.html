@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/styles.css">
+<script src="../_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/_ds_bundle.js"></script>
+<title>Cleanify — stackup</title>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+.rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
+.kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.hero { padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(36px, 4.8vw, 64px); line-height: 1.06; letter-spacing: -0.02em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.sub { font-size: 17px; line-height: var(--leading); max-width: 58ch; margin: calc(1.5 * var(--leading) - 1cap) 0 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); text-box: trim-both cap alphabetic; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--leading); }
+.section { padding: calc(2.5 * var(--leading)) 0; }
+.section-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 72px);
+  margin-top: calc(1.5 * var(--leading)); }
+.plan-cols > div { border-top: 2px solid var(--color-divider); }
+.plan-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px;
+  line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.plan-cols li { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.plan-cols ul { margin: var(--half) 0 0; padding: 0; list-style: none; }
+.plan-cols li { position: relative; padding-left: 24px; }
+.plan-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+.shot { margin: calc(1.5 * var(--leading)) 0 0; }
+.shot-cap { font-size: 13px; line-height: var(--leading); letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-top: var(--half); }
+.next { display: flex; justify-content: space-between; gap: var(--leading); flex-wrap: wrap;
+  padding: calc(2 * var(--leading)) 0; font-family: var(--font-heading); font-weight: 700; font-size: 15px;
+  letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 880px) { .plan-cols { grid-template-columns: 1fr; } .a-side { display: none; } }
+/* — Cleanify product UI (teal service platform) — */
+.app, .app * { box-sizing: border-box; }
+.app { --p: #0d9488; --appbg: #f2faf9; --card: #ffffff; --ink: #134e4a; --mut: #5d7a76; --line: #d8ece9;
+  background: var(--appbg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-radius: 14px; box-shadow: 0 18px 44px rgba(19, 78, 74, 0.16); overflow: hidden;
+  display: flex; flex-direction: column; width: 100%; max-width: 980px; }
+.a-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line); flex: none; }
+.a-dots { display: flex; gap: 6px; }
+.a-dots i { width: 10px; height: 10px; border-radius: 50%; }
+.a-url { flex: 1; background: #e9f4f2; border-radius: 99px; padding: 5px 14px; font-size: 10px; color: var(--mut); }
+.a-main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.a-h { font-weight: 800; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.a-brand { display: flex; align-items: center; gap: 8px; }
+.a-brand i { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, #0d9488, #2dd4bf); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; }
+.a-btn { background: var(--p); color: #fff; border-radius: 9px; font-size: 11px; font-weight: 700; padding: 7px 13px; box-shadow: 0 3px 8px rgba(13, 148, 136, 0.35); }
+.a-steps { display: flex; gap: 8px; }
+.a-stepp { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 11px; font-weight: 600; }
+.a-stepp b { display: block; font-size: 9px; color: var(--p); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.a-stepp.on { border-color: var(--p); box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.3); }
+.a-cardrow { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 600; }
+.a-cardrow + .a-cardrow { margin-top: 6px; }
+.a-av { display: flex; align-items: center; gap: 8px; }
+.a-av i { width: 24px; height: 24px; border-radius: 50%; font-style: normal; display: grid; place-items: center; font-size: 9.5px; font-weight: 700; color: #fff; flex: none; }
+.a-chip { font-size: 9.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; width: max-content; }
+.a-chip.ok { background: #d7f0e8; color: #0f766e; }
+.a-chip.star { background: #fdf3d8; color: #a16207; }
+.a-slot { font-size: 10.5px; font-weight: 800; color: var(--p); }
+</style>
+</helmet>
+
+<nav class="nav">
+  <span class="nav-brand">stackup</span>
+  <a href="../StackUp%20Portfolio.dc.html">← All work</a>
+</nav>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Case study · Service platform</span>
+    <h1 class="display">Cleanify</h1>
+    <p class="sub">Cleanify was losing bookings at checkout — homeowners couldn't see real-time cleaner availability, and manual scheduling created double-bookings that eroded trust on both sides. We rebuilt the booking flow around live availability, cutting nine steps to three, added verified cleaner profiles, integrated split payments, and shipped a companion app for cleaners.</p>
+    <div class="tags">
+      <span class="tag tag-neutral">Product design</span>
+      <span class="tag tag-neutral">Development</span>
+      <span class="tag tag-neutral">Payments</span>
+      <span class="tag tag-accent">Web + mobile</span>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">01 · Booking</span>
+    <h2 class="section-head">Live availability, three steps to booked</h2>
+    <figure class="shot">
+      <div class="app">
+        <div class="a-top"><span class="a-dots"><i style="background: #ff5f57;"></i><i style="background: #febc2e;"></i><i style="background: #28c840;"></i></span><span class="a-url">cleanify.app/book</span></div>
+        <div class="a-main">
+          <div class="a-h"><span class="a-brand"><i>✦</i>Book a clean</span><span class="a-btn">Confirm booking</span></div>
+          <div class="a-steps">
+            <div class="a-stepp"><b>Step 1</b>Choose service — Deep clean, 3BHK</div>
+            <div class="a-stepp"><b>Step 2</b>Pick a live slot — today 2:00 pm</div>
+            <div class="a-stepp on"><b>Step 3</b>Pay — split to cleaner automatically</div>
+          </div>
+          <div>
+            <div class="a-cardrow"><span class="a-av"><i style="background: #0d9488;">PL</i>Priya L. · 214 cleans</span><span class="a-chip star">4.9 ★</span><span class="a-chip ok">Background checked</span><span class="a-slot">Today 2:00 pm</span></div>
+            <div class="a-cardrow"><span class="a-av"><i style="background: #2563eb;">JM</i>Jos M. · 168 cleans</span><span class="a-chip star">4.8 ★</span><span class="a-chip ok">Background checked</span><span class="a-slot">Today 4:30 pm</span></div>
+            <div class="a-cardrow"><span class="a-av"><i style="background: #d97706;">AN</i>Anitha N. · 301 cleans</span><span class="a-chip star">5.0 ★</span><span class="a-chip ok">Background checked</span><span class="a-slot">Tomorrow 9:00 am</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="shot-cap">The rebuilt flow — live cleaner availability with verified profiles, nine steps cut to three</figcaption>
+    </figure>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section">
+    <span class="kicker">Scope &amp; outcome</span>
+    <h2 class="section-head">What we delivered</h2>
+    <div class="plan-cols">
+      <div>
+        <h3>Scope of work</h3>
+        <ul>
+          <li>Booking flow rebuilt around live availability — nine steps to three</li>
+          <li>Cleaner profiles with verified reviews and background-check badges</li>
+          <li>Split payments with automatic cleaner payouts</li>
+          <li>Companion mobile app for cleaners — jobs and routes on the go</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outcome</h3>
+        <ul>
+          <li>Booking completion rose 38% within the first two months</li>
+          <li>Thousands of bookings a month at a 4.9-star average</li>
+          <li>Near-zero scheduling conflicts</li>
+          <li>Concept to live launch in nine weeks</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule2">
+  <div class="next"><a href="pms.dc.html">← Project Management System</a><a href="../StackUp%20Portfolio.dc.html">All work →</a></div>
+</div>
+</x-dc>
+</body>
+</html>

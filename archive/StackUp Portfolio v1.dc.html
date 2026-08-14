@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/styles.css">
+<script src="_ds/modernist-f6e472f4-2450-428d-84d3-8f404be77ef4/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<title>stackup — Work for startups</title>
+<style>
+:root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); --measure: 58ch; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; text-wrap: pretty; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+@media (max-width: 480px) { .nav a { display: none; } }
+.rule2 { height: 2px; border: 0; margin: 0; background: var(--color-divider); }
+.kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0 0 calc(var(--leading) - var(--half)); }
+.hero { padding: calc(4 * var(--leading)) 0 calc(3 * var(--leading)); }
+.display { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(42px, 6.2vw, 84px); line-height: clamp(44.5px, 6.57vw, 89px);
+  letter-spacing: -0.02em; margin: 0; margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.display .line { display: block; }
+.hero .sub { font-size: 17px; line-height: var(--leading); max-width: var(--measure);
+  margin: calc(1.5 * var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.hero .row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--leading); }
+.stats { padding: calc(2.5 * var(--leading)) 0; }
+.stats .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: calc(1.5 * var(--leading)) var(--leading); }
+.stat-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(34px, 3.4vw, 48px); line-height: calc(2 * var(--leading)); color: var(--color-accent);
+  margin: 0; margin-left: -0.045em; text-box: trim-both cap alphabetic; }
+.stat-label { font-size: 13px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: var(--half) 0 0; }
+.section { padding: calc(3 * var(--leading)) 0; }
+.section-head { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(28px, 3vw, 40px); line-height: calc(1.5 * var(--leading)); letter-spacing: -0.015em;
+  margin: 0; margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.case { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--leading) clamp(24px, 5vw, 96px);
+  align-items: center; padding: calc(2 * var(--leading)) 0; }
+.case + .case { border-top: 2px solid var(--color-divider); }
+.case-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 var(--leading); }
+.case-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 32px; line-height: calc(1.5 * var(--leading)); letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.case-copy { font-size: 15.5px; line-height: var(--leading); color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  margin: calc(var(--leading) - 1cap) 0 0; max-width: 52ch; text-box: trim-both cap alphabetic; }
+.case-stats { display: flex; gap: clamp(24px, 3vw, 56px); flex-wrap: wrap; margin-top: calc(1.5 * var(--leading)); }
+.cs-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px;
+  line-height: var(--leading); margin: 0; text-box: trim-both cap alphabetic; }
+.cs-label { font-size: 12px; line-height: var(--half); letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 8px 0 0; }
+.case-stack { font-size: 13px; line-height: var(--leading); letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: var(--leading) 0 0; font-feature-settings: "tnum" 1; }
+.case-figure { margin: 0; }
+.case-figure image-slot { width: 100%; aspect-ratio: 3 / 2; }
+.feature { display: grid; grid-template-columns: minmax(64px, 160px) minmax(0, 420px) minmax(0, 1fr);
+  gap: var(--leading) clamp(24px, 4vw, 72px); align-items: baseline; padding: calc(1.5 * var(--leading)) 0; }
+.feature + .feature { border-top: 2px solid var(--color-divider); }
+.f-num { position: relative; font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 15px; line-height: var(--leading); color: var(--color-text); font-feature-settings: "tnum" 1;
+  margin: 0; text-box: trim-both cap alphabetic; }
+.f-num::before { content: ""; position: absolute; left: -24px; top: calc(0.5cap - 5px);
+  width: 10px; height: 10px; background: var(--color-accent); }
+@media (max-width: 1280px) { .f-num::before { display: none; } }
+.f-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 24px; line-height: var(--leading); letter-spacing: -0.01em; margin: 0; text-box: trim-both cap alphabetic; }
+.f-copy { font-size: 15.5px; line-height: var(--leading); margin: 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); max-width: 52ch; text-box: trim-both cap alphabetic; }
+.stack-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: calc(1.5 * var(--leading)); }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 72px);
+  margin-top: calc(1.5 * var(--leading)); }
+.plan-cols > div { border-top: 2px solid var(--color-divider); }
+.plan-cols h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px;
+  line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+.plan-cols ul { margin: var(--half) 0 0; padding: 0; list-style: none; }
+.plan-cols li { position: relative; font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); padding-left: 24px; }
+.plan-cols li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 4px);
+  width: 8px; height: 8px; background: var(--color-accent); }
+.quote { padding: calc(2.5 * var(--leading)) 0 calc(3.5 * var(--leading)); }
+.quote blockquote { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(24px, 2.6vw, 34px); line-height: calc(1.5 * var(--leading)); letter-spacing: -0.015em;
+  max-width: 32ch; margin: 0; text-indent: -0.496em; text-box: trim-both cap alphabetic; }
+.quote figcaption { font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  margin: calc(2 * var(--leading) - 1cap) 0 0; text-indent: -1.209em; text-box: trim-both cap alphabetic; }
+@media (max-width: 720px) { .quote blockquote, .quote figcaption { text-indent: 0; } }
+.close { background: var(--color-accent); color: var(--color-bg); }
+.close .wrap { padding-top: calc(3 * var(--leading)); padding-bottom: calc(3 * var(--leading)); }
+.close h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(34px, 4.2vw, 56px); line-height: clamp(36px, 4.45vw, 59.4px); letter-spacing: -0.015em;
+  margin: 0; margin-left: -0.058em; text-box: trim-both cap alphabetic; }
+.close h3 .line { display: block; }
+.close .row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: calc(1.5 * var(--leading)); align-items: center; }
+.close .btn-ghost { color: var(--color-bg); border-color: var(--color-bg); }
+.close .mail { font-size: 15.5px; color: var(--color-bg); }
+footer { padding: calc(2 * var(--leading)) 0; font-size: 13px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+@media (max-width: 880px) {
+  .feature { grid-template-columns: 1fr; gap: var(--half); }
+  .f-copy { max-width: var(--measure); }
+  .case { grid-template-columns: 1fr; }
+  .case-figure { order: -1; }
+  .plan-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: calc(2.5 * var(--leading)); }
+  .stats .grid { grid-template-columns: repeat(2, 1fr); justify-content: start; }
+}
+</style>
+</helmet>
+
+<nav class="nav">
+  <span class="nav-brand">stackup</span>
+  <a href="#work">Work</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#growth">Growth</a>
+  <a class="btn btn-primary" href="#contact" style="text-decoration: none;">Book a call</a>
+</nav>
+<div class="wrap">
+
+  <section class="hero">
+    <h1 class="display"><span class="line">We build the apps</span> <span class="line">startups launch with.</span></h1>
+    <p class="sub">stackup is a technology partner for founders and growing businesses — product strategy, design and full-stack engineering under one roof. We tell you honestly what is worth building, cut what isn't, and ship a first version you can run.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="#work" style="text-decoration: none;">See the work</a>
+      <a class="btn btn-ghost" href="#process" style="text-decoration: none;">How we work</a>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="stats" aria-label="stackup, by the numbers">
+    <div class="grid">
+      <div><p class="stat-num">0→1</p><p class="stat-label">Products built from scratch</p></div>
+      <div><p class="stat-num">9 wks</p><p class="stat-label">Concept to live launch</p></div>
+      <div><p class="stat-num">+38%</p><p class="stat-label">Booking completion after relaunch</p></div>
+      <div><p class="stat-num">4.9★</p><p class="stat-label">Average rating on a platform we run</p></div>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section" id="work">
+    <span class="kicker">Selected work</span>
+    <h2 class="section-head">Four products, end to end</h2>
+
+    <div class="case" style="border-top: none;">
+      <div>
+        <div class="case-tags">
+          <span class="tag tag-neutral">Marketplace</span>
+          <span class="tag tag-accent">In progress</span>
+          <span class="tag tag-outline">2026</span>
+        </div>
+        <h3 class="case-title">Swapzy</h3>
+        <p class="case-copy">A peer-to-peer swapping platform where goods trade without money. The hard problem: matching what people have with what they want, instantly, while keeping bad actors out. We ran a two-week discovery sprint, built a real-time matching engine with a trust-scoring layer, and instrumented the funnel from day one. The core engine is live in private beta with fraudulent listings under 1%.</p>
+        <div class="case-stats">
+          <div><p class="cs-num">3</p><p class="cs-label">Platforms — iOS, Android, web</p></div>
+          <div><p class="cs-num">&lt;120ms</p><p class="cs-label">Match engine response</p></div>
+          <div><p class="cs-num">&lt;1%</p><p class="cs-label">Fraudulent listings</p></div>
+        </div>
+        <p class="case-stack">React Native · Node.js · PostgreSQL · Redis · WebSockets</p>
+      </div>
+      <figure class="case-figure grayscale">
+        <image-slot id="shot-swapzy" shape="rect" role="img" aria-label="Swapzy app screenshot" placeholder="Drop a Swapzy screenshot here"></image-slot>
+      </figure>
+    </div>
+
+    <div class="case">
+      <div>
+        <div class="case-tags">
+          <span class="tag tag-neutral">Service platform</span>
+          <span class="tag tag-accent">Live</span>
+          <span class="tag tag-outline">2025</span>
+        </div>
+        <h3 class="case-title">Cleanify</h3>
+        <p class="case-copy">An on-demand cleaning platform that was losing bookings at checkout. We rebuilt the flow around live availability — nine steps down to three — added verified cleaner profiles, integrated Stripe Connect for split payouts, and shipped a companion app for cleaners. Booking completion rose 38% in the first two months; it now processes thousands of bookings a month with near-zero scheduling conflicts.</p>
+        <div class="case-stats">
+          <div><p class="cs-num">+38%</p><p class="cs-label">Booking completion</p></div>
+          <div><p class="cs-num">4.9★</p><p class="cs-label">Average cleaner rating</p></div>
+          <div><p class="cs-num">9 wks</p><p class="cs-label">Concept to live launch</p></div>
+        </div>
+        <p class="case-stack">Next.js · React Native · Stripe · Supabase · Mapbox</p>
+      </div>
+      <figure class="case-figure grayscale">
+        <image-slot id="shot-cleanify" shape="rect" role="img" aria-label="Cleanify app screenshot" placeholder="Drop a Cleanify screenshot here"></image-slot>
+      </figure>
+    </div>
+
+    <div class="case">
+      <div>
+        <div class="case-tags">
+          <span class="tag tag-neutral">Internal tool</span>
+          <span class="tag tag-accent">Delivered</span>
+          <span class="tag tag-outline">2025</span>
+        </div>
+        <h3 class="case-title">StackUp OMS</h3>
+        <p class="case-copy">Our own operations ran across spreadsheets, a chat app and three SaaS tools. We mapped the real order lifecycle from lead to invoice, built a unified pipeline board with live status and ownership, and automated invoicing off delivery milestones. Six tools became one dashboard, and invoices now go out on delivery instead of weeks later.</p>
+        <div class="case-stats">
+          <div><p class="cs-num">6→1</p><p class="cs-label">Tools consolidated</p></div>
+          <div><p class="cs-num">−70%</p><p class="cs-label">Time on status reporting</p></div>
+          <div><p class="cs-num">100%</p><p class="cs-label">Order visibility</p></div>
+        </div>
+        <p class="case-stack">Next.js · tRPC · Drizzle · PostgreSQL · Recharts</p>
+      </div>
+      <figure class="case-figure grayscale">
+        <image-slot id="shot-oms" shape="rect" role="img" aria-label="StackUp OMS dashboard screenshot" placeholder="Drop an OMS screenshot here"></image-slot>
+      </figure>
+    </div>
+
+    <div class="case">
+      <div>
+        <div class="case-tags">
+          <span class="tag tag-neutral">Education</span>
+          <span class="tag tag-accent">Delivered</span>
+          <span class="tag tag-outline">2026</span>
+        </div>
+        <h3 class="case-title">StackUp Cohort</h3>
+        <p class="case-copy">A cohort-based learning platform for our developer training programme. Structured curricula with per-learner progress tracking, mentor-led live sessions with attendance, peer collaboration spaces, and a mentor dashboard that flags at-risk learners early. One platform replaced four disconnected tools; completion climbed to 92% and session attendance tripled.</p>
+        <div class="case-stats">
+          <div><p class="cs-num">92%</p><p class="cs-label">Cohort completion rate</p></div>
+          <div><p class="cs-num">3×</p><p class="cs-label">Mentor session attendance</p></div>
+          <div><p class="cs-num">1</p><p class="cs-label">Home for the whole programme</p></div>
+        </div>
+        <p class="case-stack">Next.js · Supabase · LiveKit · Stripe · Resend</p>
+      </div>
+      <figure class="case-figure grayscale">
+        <image-slot id="shot-cohort" shape="rect" role="img" aria-label="StackUp Cohort platform screenshot" placeholder="Drop a Cohort screenshot here"></image-slot>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section" id="services">
+    <span class="kicker">What we do</span>
+    <h2 class="section-head">One team, idea to launch</h2>
+    <div class="feature" style="margin-top: var(--leading);">
+      <p class="f-num">01</p>
+      <h3 class="f-title">Product strategy &amp; design</h3>
+      <p class="f-copy">Before anyone writes code: who the first user is, how the money moves, what version one needs and what it doesn't. Then the screens — designed with your brand, your content, never placeholder text.</p>
+    </div>
+    <div class="feature">
+      <p class="f-num">02</p>
+      <h3 class="f-title">Web &amp; mobile engineering</h3>
+      <p class="f-copy">Full-stack builds for web, iOS and Android from one codebase where it makes sense. Real-time features, payments, maps, messaging — the parts startups actually need on day one.</p>
+    </div>
+    <div class="feature">
+      <p class="f-num">03</p>
+      <h3 class="f-title">Cloud &amp; infrastructure</h3>
+      <p class="f-copy">Hosting, store submissions, payment gateway onboarding and the compliance gates that most often delay a launch — started in week one, not discovered in week eight.</p>
+    </div>
+    <div class="feature">
+      <p class="f-num">04</p>
+      <h3 class="f-title">Growth &amp; upkeep</h3>
+      <p class="f-copy">After launch: the app keeps working and users keep coming. Marketing, monitoring, updates and store compliance run as one monthly plan with one report.</p>
+    </div>
+    <div class="stack-row" aria-label="Technology stack">
+      <span class="tag tag-outline">Next.js</span>
+      <span class="tag tag-outline">React Native</span>
+      <span class="tag tag-outline">Node.js</span>
+      <span class="tag tag-outline">PostgreSQL</span>
+      <span class="tag tag-outline">Supabase</span>
+      <span class="tag tag-outline">Stripe</span>
+      <span class="tag tag-outline">Redis</span>
+      <span class="tag tag-outline">tRPC</span>
+      <span class="tag tag-outline">LiveKit</span>
+      <span class="tag tag-outline">Mapbox</span>
+      <span class="tag tag-outline">WebSockets</span>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section" id="process">
+    <span class="kicker">How we work</span>
+    <h2 class="section-head">A fixed price, a written scope, no surprises</h2>
+    <div class="feature" style="margin-top: var(--leading);">
+      <p class="f-num">01</p>
+      <h3 class="f-title">Discovery call</h3>
+      <p class="f-copy">Forty minutes of hard questions about the idea, the first user, the money and who runs it after launch. At the end you get an honest opinion on whether it's worth building — not a pitch.</p>
+    </div>
+    <div class="feature">
+      <p class="f-num">02</p>
+      <h3 class="f-title">The App Launch Kit</h3>
+      <p class="f-copy">Delivered the next working day: competitor scan, positioning, a version-one scope with what we cut and why, timeline, monthly running costs at your volume, a launch plan, a brand direction and your main screen designed with your real content.</p>
+    </div>
+    <div class="feature">
+      <p class="f-num">03</p>
+      <h3 class="f-title">Fixed price &amp; contract</h3>
+      <p class="f-copy">One number for a written scope. Anything outside it is quoted separately before work starts — so you're never surprised by an invoice and we're never surprised by a request.</p>
+    </div>
+    <div class="feature">
+      <p class="f-num">04</p>
+      <h3 class="f-title">Build &amp; launch</h3>
+      <p class="f-copy">A weekly update on a fixed day, whether or not there is news. Design sign-off before development, a test build on your own device before any store submission, and every credential handed over at launch.</p>
+    </div>
+    <div class="feature">
+      <p class="f-num">05</p>
+      <h3 class="f-title">Growth plan</h3>
+      <p class="f-copy">Launch is where most apps go quiet. Ours don't — the launch plan we wrote in week one becomes a monthly engine for users, updates and upkeep.</p>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="section" id="growth">
+    <span class="kicker">After launch</span>
+    <h2 class="section-head">The app keeps working, and users keep coming</h2>
+    <div class="plan-cols">
+      <div>
+        <h3>Marketing</h3>
+        <ul>
+          <li>Ad account setup and management — Meta and Google</li>
+          <li>Creative production at an agreed monthly volume</li>
+          <li>Landing pages and campaign funnels</li>
+          <li>WhatsApp campaign automation</li>
+          <li>App store listing optimisation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Upkeep</h3>
+        <ul>
+          <li>Hosting, domain and SSL managed and renewed on time</li>
+          <li>OS compatibility and store policy compliance</li>
+          <li>Bug fixes and small content changes</li>
+          <li>Backups and uptime monitoring</li>
+          <li>A monthly report and a call, same date every month</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule2">
+
+  <section class="quote">
+    <figure>
+      <blockquote>“StackUp shipped a platform our cleaners and customers both love. Bookings jumped the week we launched.”</blockquote>
+      <figcaption>— Marcus Lee, Founder, Cleanify</figcaption>
+    </figure>
+  </section>
+
+</div>
+
+<section class="close" id="contact">
+  <div class="wrap">
+    <h3><span class="line">Have an idea?</span> <span class="line">Let's pressure-test it.</span></h3>
+    <div class="row">
+      <a class="btn btn-ghost" href="mailto:info@stackuplearninghub.com" style="text-decoration: none;">Book a discovery call</a>
+      <span class="mail">info@stackuplearninghub.com · we respond within 12 hours</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>stackup — product design and full-stack engineering for startups. Led by Sangeeth Sasidharan.</footer>
+</div>
+</x-dc>
+</body>
+</html>
